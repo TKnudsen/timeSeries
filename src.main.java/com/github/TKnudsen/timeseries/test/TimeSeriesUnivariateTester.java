@@ -8,10 +8,26 @@ import com.github.TKnudsen.timeseries.data.primitives.TimeQuantization;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.tools.DateTools;
 
+/**
+ * <p>
+ * Title: TimeSeriesUnivariateTester
+ * </p>
+ * 
+ * <p>
+ * Description: 
+ * </p>
+ * 
+ * <p>
+ * Copyright: Copyright (c) 2016
+ * </p>
+ * 
+ * @author Juergen Bernard
+ * @version 1.01
+ */
 public class TimeSeriesUnivariateTester {
 
 	public static void main(String[] args) {
-		ITimeSeriesUnivariate timeSeries = SyntheticTimeSeriesGenerator.generateSyntheticTimeSeries(DateTools.createDate(2015, 3, 13, 13, 0, 0, 0).getTime(), DateTools.createDate(2015, 3, 13, 13, 0, 10, 0).getTime(),
+		ITimeSeriesUnivariate timeSeries = SyntheticTimeSeriesGenerator.generateSyntheticTimeSeriesUnivariate(DateTools.createDate(2015, 3, 13, 13, 0, 0, 0).getTime(), DateTools.createDate(2015, 3, 13, 13, 0, 10, 0).getTime(),
 				new TimeDuration(TimeQuantization.SECONDS, 1), true);
 
 		testFindDate(timeSeries);
