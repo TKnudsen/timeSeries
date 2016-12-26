@@ -16,7 +16,7 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.univariate.ITimeS
  * </p>
  * 
  * <p>
- * Description: basic implementation for data mining workflows applied on
+ * Description: general implementation for data mining workflows applied on
  * univariate time series.
  * </p>
  * 
