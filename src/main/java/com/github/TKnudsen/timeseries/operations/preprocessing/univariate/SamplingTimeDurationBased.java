@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.github.TKnudsen.ComplexDataObject.model.processors.IDataProcessor;
 import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTools;
-import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.DataProcessingCategory;
 import com.github.TKnudsen.timeseries.data.primitives.TimeDuration;
 import com.github.TKnudsen.timeseries.data.primitives.TimeQuantization;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
@@ -27,7 +26,7 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
  * @author Juergen Bernard
  * @version 1.01
  */
-public class SamplingTimeDurationBased implements ITimeSeriesUnivariatePreprocessor {
+public class SamplingTimeDurationBased extends com.github.TKnudsen.timeseries.operations.preprocessing.SamplingTimeDurationBased<ITimeSeriesUnivariate> {
 
 	private TimeDuration timeDurationKernel;
 
@@ -41,29 +40,7 @@ public class SamplingTimeDurationBased implements ITimeSeriesUnivariatePreproces
 	}
 
 	public SamplingTimeDurationBased(TimeDuration timeDurationKernel) {
-		this.timeDurationKernel = timeDurationKernel;
-	}
-
-	@Override
-	public void process(List<ITimeSeriesUnivariate> data) {
-		if (data == null)
-			return;
-
-		for (ITimeSeriesUnivariate timeSeries : data)
-			process(timeSeries);
-	}
-
-	private void process(ITimeSeriesUnivariate timeSeries) {
-		if (timeSeries == null || timeSeries.size() == 0)
-			return;
-
-		long timeStamp = timeSeries.getFirstTimestamp();
-		for (int i = 1; i < timeSeries.size(); i++) {
-			if (timeSeries.getTimestamp(i) - timeDurationKernel.getDuration() < timeStamp) {
-				timeSeries.removeTimeValue(i--);
-			} else
-				timeStamp = timeSeries.getTimestamp(i);
-		}
+		super(timeDurationKernel);
 	}
 
 	@Override
@@ -79,11 +56,6 @@ public class SamplingTimeDurationBased implements ITimeSeriesUnivariatePreproces
 				processors.add(new SamplingTimeDurationBased(timeDurationKernel.getType(), l));
 
 		return processors;
-	}
-
-	@Override
-	public DataProcessingCategory getPreprocessingCategory() {
-		return DataProcessingCategory.DATA_REDUCTION;
 	}
 
 }
