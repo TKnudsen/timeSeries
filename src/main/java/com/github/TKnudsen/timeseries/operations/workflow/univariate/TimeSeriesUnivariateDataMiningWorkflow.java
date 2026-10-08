@@ -12,20 +12,16 @@ import com.github.TKnudsen.timeseries.operations.workflow.ITimeSeriesDataMiningW
 
 /**
  * <p>
- * Title: TimeSeriesUnivariateDataMiningWorkflow
+ * General implementation of the data mining pipeline for univariate time series:
+ * runs its pre-processors over the input in a fixed order, extracts feature vectors
+ * with its descriptor, then runs its feature processors over the result, also in a
+ * fixed order. One pass, no branching, no persisted state across calls -- see
+ * {@link com.github.TKnudsen.ComplexDataObject.model.workflow.IDataMiningWorkflow} for
+ * why "workflow" does not imply orchestration here.
  * </p>
- * 
- * <p>
- * Description: general implementation for data mining workflows applied on
- * univariate time series.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
- * @author Juergen Bernard
- * @version 1.09
+ *
+ * @version 1.10
+ * @since 2016
  */
 public class TimeSeriesUnivariateDataMiningWorkflow implements ITimeSeriesDataMiningWorkflow<ITimeSeriesUnivariate> {
 
