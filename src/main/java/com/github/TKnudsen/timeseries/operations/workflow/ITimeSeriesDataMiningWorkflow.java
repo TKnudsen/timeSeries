@@ -6,19 +6,19 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
  * <p>
- * Title: ITimeSeriesDataMiningWorkflow
+ * Data mining pipeline interface for time series: a fixed sequence of pre-processors,
+ * one descriptor and feature processors, specialized to {@code TS} as the input type
+ * and {@code NumericalFeatureVector} as the output, per {@link IDataMiningWorkflow}.
  * </p>
- * 
+ *
  * <p>
- * Description: data mining workflow interface for time series.
+ * Named "workflow" for its data mining role (see {@link IDataMiningWorkflow}), not for
+ * orchestration capability: it is a plain function over a fixed step sequence, not a
+ * branching or stateful process.
  * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
- * @author Juergen Bernard
- * @version 1.03
+ *
+ * @version 1.04
+ * @since 2016
  */
 public interface ITimeSeriesDataMiningWorkflow<TS extends ITimeSeries<?>>
 		extends IDataMiningWorkflow<TS, Double, NumericalFeatureVector> {

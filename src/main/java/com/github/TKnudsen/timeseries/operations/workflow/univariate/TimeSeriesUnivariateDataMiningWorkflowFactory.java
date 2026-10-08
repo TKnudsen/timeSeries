@@ -13,19 +13,13 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.ITimeSeriesPrepro
 
 /**
  * <p>
- * Title: TimeSeriesUnivariateDataMiningWorkflowFactory
+ * Assembles a {@link TimeSeriesUnivariateDataMiningWorkflow} pipeline from its parts
+ * (preprocessing routines, descriptor, feature vector normalization, distance
+ * measure) in the fixed order the pipeline runs them.
  * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
- * @author Juergen Bernard
- * @version 1.03
+ *
+ * @version 1.04
+ * @since 2017
  */
 public class TimeSeriesUnivariateDataMiningWorkflowFactory {
 
