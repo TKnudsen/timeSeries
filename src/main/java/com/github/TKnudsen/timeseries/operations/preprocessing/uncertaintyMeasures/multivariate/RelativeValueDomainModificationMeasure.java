@@ -1,18 +1,13 @@
 package com.github.TKnudsen.timeseries.operations.preprocessing.uncertaintyMeasures.multivariate;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
-import java.util.Random;
-
-import org.apache.commons.math3.distribution.NormalDistribution;
+import java.util.Objects;
 
 import com.github.TKnudsen.ComplexDataObject.data.uncertainty.Double.IValueUncertainty;
 import com.github.TKnudsen.ComplexDataObject.data.uncertainty.Double.ValueUncertainty;
 import com.github.TKnudsen.ComplexDataObject.data.uncertainty.distribution.ValueUncertaintyDistribution;
-import com.github.TKnudsen.ComplexDataObject.model.tools.DataConversion;
-import com.github.TKnudsen.ComplexDataObject.model.tools.StatisticsSupport;
+import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.uncertainty.ITimeSeriesValueUncertaintyCalculationResult;
 import com.github.TKnudsen.timeseries.data.uncertainty.multivariate.TimeSeriesMultivariateValueUncertaintyCalculationResult;
@@ -20,39 +15,43 @@ import com.github.TKnudsen.timeseries.data.uncertainty.multivariate.UncertaintyM
 
 /**
  * <p>
- * Title: RelativeValueDomainModificationMeasure
+ * Measures pointwise modification as min(1, abs(processed - original) / abs(original)).
+ * Unchanged finite observations score zero. A zero baseline becoming nonzero, or an
+ * unavailable comparison, scores one. Scores describe bounded modification magnitude,
+ * not a fitted probability or confidence interval. Original timestamps and channel order
+ * are preserved, and channels must have matching names in the same order.
  * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Christian Bors
- * @version 1.07
+ * @version 1.08
+ * @since 2018
  */
 public class RelativeValueDomainModificationMeasure extends TimeSeriesMultivariateUncertaintyMeasure {
 
-	private static Double epsilon = 0.000000001;
+	/** Retained for existing configurations; exact pointwise calculation does not sample. */
 	private Double samplingRate = 0.4;
 
-	/**
-	 * representation of value uncertainty with a ValueUncertaintyDistribution for
-	 * every time stamp and dimension
-	 */
 	private boolean calculateDistributionUncertainty;
 
 	public RelativeValueDomainModificationMeasure() {
 		super();
 	}
 
+	/**
+	 * Preserves the historical sampling-rate configuration without approximating the result.
+	 *
+	 * @param samplingRate legacy rate in (0, 1]; all valid rates now produce the same exact scores
+	 * @throws IllegalArgumentException if the rate is null, non-finite, or outside (0, 1]
+	 */
 	public RelativeValueDomainModificationMeasure(Double samplingRate) {
+		requireValidSamplingRate(samplingRate);
 		this.samplingRate = samplingRate;
 	}
 
+	/**
+	 * @param calculateDistributionUncertainty whether each local score is represented by a
+	 *        one-value distribution with identical amount, bounds and quantiles, and zero variance
+	 */
 	public RelativeValueDomainModificationMeasure(boolean calculateDistributionUncertainty) {
 		this.calculateDistributionUncertainty = calculateDistributionUncertainty;
 	}
@@ -64,167 +63,90 @@ public class RelativeValueDomainModificationMeasure extends TimeSeriesMultivaria
 
 	@Override
 	public String getDescription() {
-		return "Calculates the relative change of the value domains of a given MVTS over time";
+		return "Bounded pointwise modification magnitude in [0, 1]; unavailable comparisons score 1";
 	}
 
+	/**
+	 * Compares exact matching timestamps without interpolation. Missing timestamps, nulls,
+	 * non-finite values and each input channel's configured missing sentinel score one,
+	 * including when both values are missing. Extra processed timestamps are ignored.
+	 *
+	 * @param originalTimeSeries original observations defining the output timestamps and channels
+	 * @param processedTimeSeries processed observations with the same channel names and order
+	 * @return relative, bounded modification scores; also stored as the most recent result
+	 * @throws IllegalArgumentException if either input is null or their channels are incompatible
+	 */
 	@Override
 	public ITimeSeriesValueUncertaintyCalculationResult<List<IValueUncertainty>> compute(
 			ITimeSeriesMultivariate originalTimeSeries, ITimeSeriesMultivariate processedTimeSeries) {
-		// uncertaintiesOverTime = new TreeMap<>();
-
-		int maxSampleSize = originalTimeSeries.getTimestamps().size();
-		Random samplingGenerator = new Random();
-		List<StatisticsSupport> samplingStatsList = new ArrayList<>();
-		List<NormalDistribution> normalDistributions = new ArrayList<>();
-
-		List<Double> originalValues;
-		List<Double> modifiedValues;
-
-		Iterator<Long> tsIt;
-		if (originalTimeSeries.getTimestamps().size() > processedTimeSeries.getTimestamps().size()) {
-			tsIt = originalTimeSeries.getTimestamps().iterator();
-		} else {
-			tsIt = processedTimeSeries.getTimestamps().iterator();
+		requireValidSamplingRate(samplingRate);
+		if (originalTimeSeries == null || processedTimeSeries == null)
+			throw new IllegalArgumentException("Original and processed time series must not be null.");
+		int dimensions = originalTimeSeries.getDimensionality();
+		if (dimensions != processedTimeSeries.getDimensionality())
+			throw new IllegalArgumentException("Original and processed time series must have matching dimensionality.");
+		for (int i = 0; i < dimensions; i++) {
+			if (originalTimeSeries.getTimeSeries(i) == null || processedTimeSeries.getTimeSeries(i) == null
+					|| !Objects.equals(originalTimeSeries.getAttributeName(i), processedTimeSeries.getAttributeName(i)))
+				throw new IllegalArgumentException("Original and processed channel names and order must match: channel " + i);
 		}
 
-		for (int i = 0; i < processedTimeSeries.getDimensionality(); ++i)
-			samplingStatsList.add(new StatisticsSupport(new ArrayList<>()));
-
-		int samplesNeeded = (int) (maxSampleSize * this.samplingRate);
-		// this loop calculates a random number based on the timeStamp size
-		while (samplesNeeded > 0 && tsIt.hasNext()) {
-			int rand = samplingGenerator.nextInt(maxSampleSize);
-
-			// only add value if it is below the samples needed value
-			if (rand < samplesNeeded) {
-				Long timeStamp = tsIt.next();
-				originalValues = originalTimeSeries.getValue(timeStamp, false);
-
-				try {
-					modifiedValues = processedTimeSeries.getValue(timeStamp, false);
-				} catch (Exception e) {
-					continue;
+		List<Long> timeStamps = dimensions == 0 ? new ArrayList<>()
+				: new ArrayList<>(originalTimeSeries.getTimestamps());
+		List<List<IValueUncertainty>> uncertainties = new ArrayList<>(timeStamps.size());
+		for (long timeStamp : timeStamps) {
+			List<IValueUncertainty> row = new ArrayList<>(dimensions);
+			for (int i = 0; i < dimensions; i++) {
+				var original = originalTimeSeries.getTimeSeries(i);
+				var processed = processedTimeSeries.getTimeSeries(i);
+				double score = 1;
+				if (original.containsTimestamp(timeStamp) && processed.containsTimestamp(timeStamp)) {
+					Double originalValue = original.getValue(timeStamp, false);
+					Double processedValue = processed.getValue(timeStamp, false);
+					if (isObserved(originalValue, original.getMissingValueIndicator())
+							&& isObserved(processedValue, processed.getMissingValueIndicator()))
+						score = modificationScore(originalValue, processedValue);
 				}
-				ListIterator<Double> modIt = modifiedValues.listIterator();
-				ListIterator<Double> origIt = originalValues.listIterator();
-				while (origIt.hasNext()) {
-					int dimensionIdx = origIt.nextIndex();
-					Double origVal = origIt.next();
-					Double modVal = modIt.next();
-
-					if (modVal == null)
-						samplingStatsList.get(dimensionIdx).addValue(1.0);
-					else
-						samplingStatsList.get(dimensionIdx).addValue(getRelativeValue(origVal, modVal));
-
-				}
-				samplesNeeded--;
-			} else {
-				tsIt.next();
+				row.add(calculateDistributionUncertainty ? new ValueUncertaintyDistribution(List.of(score))
+						: new ValueUncertainty(score));
 			}
+			uncertainties.add(row);
 		}
-
-		for (StatisticsSupport stats : samplingStatsList) {
-			if (stats.getVariance() > 0)
-				normalDistributions.add(new NormalDistribution(stats.getMean(), Math.sqrt(stats.getVariance())));
-			else
-				normalDistributions.add(null);
-		}
-
-		List<Long> timeStamps = new ArrayList<>();
-		List<List<IValueUncertainty>> valueUncertaintiesAllDimensionsOverTime = new ArrayList<>();
-
-		for (Long timeStamp : originalTimeSeries.getTimestamps()) {
-			originalValues = originalTimeSeries.getValue(timeStamp, false);
-			modifiedValues = null;
-
-			try {
-				modifiedValues = processedTimeSeries.getValue(timeStamp, false);
-			} catch (Exception e) {
-				// System.err.println(
-				// getName() + ": unable to retrieve time stamp of original time series in
-				// modified time series");
-				// uncertaintiesOverTime.put(timeStamp, new NumericalUncertainty(relatives));
-				continue;
-			}
-
-			List<Double> deviations = new ArrayList<>(originalValues.size());
-			List<IValueUncertainty> valueUncertainties = new ArrayList<>();
-
-			// // TODO please validate
-			for (int i = 0; i < originalValues.size(); i++) {
-
-				double vu = 0;
-				// we assume that our relative deviation is normally distributed
-				if (samplingStatsList.get(i).getVariance() > 0) {
-					Double originalValue = originalValues.get(i);
-					Double modifiedValue = modifiedValues.get(i);
-					if (originalValue == null ^ modifiedValue == null) // exclusive or, change is maximal if either
-																		// value is null
-						deviations.add(1.0);
-
-					// relative difference
-					Double relativeValue = getRelativeValue(originalValue, modifiedValue);
-					// normalized relative difference
-					Double normalizedRelDif = Math.abs(relativeValue - samplingStatsList.get(i).getMean());
-					// cumulative probability
-					Double cumProb = normalDistributions.get(i).cumulativeProbability(normalizedRelDif);
-					// subtracted by 0.5 (due to this being highest density around mean
-					cumProb -= 0.5;
-					// take absolute, to compensate for small variations around mean
-					cumProb = Math.abs(cumProb);
-
-					// absolute value of difference between cumulative prob. of relative difference,
-					// normalized by mean
-					vu = Math.abs(cumProb);
-				}
-
-				deviations.add(vu); // cumProb or 0.0
-
-				if (calculateDistributionUncertainty)
-					valueUncertainties.add(new ValueUncertaintyDistribution(
-							DataConversion.doubleToList(samplingStatsList.get(i).getValues())));
-				else
-					valueUncertainties.add(new ValueUncertainty(vu));
-			}
-
-			// uncertaintiesOverTime.put(timeStamp, new
-			// ValueUncertaintyDistribution(deviations));
-
-			timeStamps.add(timeStamp);
-			valueUncertaintiesAllDimensionsOverTime.add(valueUncertainties);
-		}
-
 		timeSeriesValueUncertainty = new TimeSeriesMultivariateValueUncertaintyCalculationResult(
-				new UncertaintyMultivariateTimeSeries(timeStamps, valueUncertaintiesAllDimensionsOverTime), true);
-
+				new UncertaintyMultivariateTimeSeries(timeStamps, uncertainties), true);
 		return timeSeriesValueUncertainty;
 	}
 
-	private double getRelativeValue(double originalValue, double modifiedValue) {
-		// relative change.
-		if (originalValue == 0)
-			if (modifiedValue != 0)
-				return 1.0;// from zero to something means 100% change. ARGHH
-			else
-				return 0.0;
-		else if (modifiedValue == originalValue)
-			return 0.0;
-		else {
-			double relativeValue = (modifiedValue - originalValue) / originalValue;
+	private static boolean isObserved(Double value, Double missingValueIndicator) {
+		return value != null && Double.isFinite(value)
+				&& (missingValueIndicator == null || !MathFunctions.compareDoubles(value, missingValueIndicator));
+	}
 
-			if (Math.abs(relativeValue) < epsilon)
-				return 0.0;
-			return relativeValue;
-		}
+	private static double modificationScore(double original, double processed) {
+		if (original == processed)
+			return 0;
+		if (original == 0)
+			return 1;
+		// A finite-input subtraction overflow implies a change beyond the saturation threshold.
+		return Math.min(1, Math.abs(processed - original) / Math.abs(original));
+	}
+
+	private static void requireValidSamplingRate(Double samplingRate) {
+		if (samplingRate == null || !Double.isFinite(samplingRate) || samplingRate <= 0 || samplingRate > 1)
+			throw new IllegalArgumentException("Sampling rate must be finite and in (0, 1].");
 	}
 
 	public boolean isCalculateDistributionUncertainty() {
 		return calculateDistributionUncertainty;
 	}
 
+	/**
+	 * Selects the representation without changing the local scores. Distribution mode represents
+	 * each score as a one-value distribution, not as a population of changes at other timestamps.
+	 *
+	 * @param calculateDistributionUncertainty whether to return one-value distributions
+	 */
 	public void setCalculateDistributionUncertainty(boolean calculateDistributionUncertainty) {
 		this.calculateDistributionUncertainty = calculateDistributionUncertainty;
 	}
-
 }
