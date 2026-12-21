@@ -126,6 +126,7 @@ public class PerceptuallyImporantPointsDescriptor
 	}
 
 	public void setPipCount(int pipCount) {
+		perceptuallyImportantPointsAlgorithm.setPipCount(pipCount);
 		this.pipCount = pipCount;
 	}
 
@@ -135,9 +136,8 @@ public class PerceptuallyImporantPointsDescriptor
 
 		List<IDescriptor<ITimeSeriesUnivariate, NumericalFeatureVector>> processors = new ArrayList<>();
 		for (Integer i : integers)
-			// TODO improve data model in the interfaces!
-			processors.add(
-					(IDescriptor<ITimeSeriesUnivariate, NumericalFeatureVector>) new PerceptuallyImportantPoints(i));
+			if (i >= 2)
+				processors.add(new PerceptuallyImporantPointsDescriptor(i));
 
 		return processors;
 	}
