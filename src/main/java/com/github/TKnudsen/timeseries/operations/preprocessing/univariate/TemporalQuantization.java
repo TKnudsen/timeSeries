@@ -13,20 +13,11 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: TemporalQuantization
- * </p>
- * 
- * <p>
- * Description: Provides temporal quantization for a given time series.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
+ * Provides temporal quantization for a given time series.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2016
  */
 public class TemporalQuantization extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

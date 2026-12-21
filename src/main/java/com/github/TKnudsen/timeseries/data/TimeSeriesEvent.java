@@ -3,21 +3,11 @@ package com.github.TKnudsen.timeseries.data;
 import java.util.EventObject;
 
 /**
- * <p>
- * Title: TimeSeriesEvent
- * </p>
- * 
- * <p>
- * Description: An event that informs {@link ITimeSeriesListener} about a change
- * in a {@link ITimeSeries}
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2018
- * </p>
- * 
+ * An event that informs {@link ITimeSeriesListener} about a change in a {@link ITimeSeries}
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public final class TimeSeriesEvent<TS extends ITimeSeries<?>> extends EventObject {
 

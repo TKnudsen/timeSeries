@@ -25,13 +25,9 @@ import com.github.TKnudsen.timeseries.data.TimeSeries;
  * <li>Truncated {@link #toString()} for large series</li>
  * </ul>
  *
- * <p>
- * Copyright: (c) 2016-2026 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries
- * </p>
- *
  * @author Juergen Bernard
  * @version 2.0 revised in February 2026
+ * @since 2016
  */
 public class TimeSeriesUnivariate extends TimeSeries<Double> implements ITimeSeriesUnivariate {
 

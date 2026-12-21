@@ -10,21 +10,12 @@ import com.github.TKnudsen.ComplexDataObject.model.weighting.Integer.LinearIndex
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: MovingAverage
- * </p>
- * 
- * <p>
- * Description: Moving average preprocessing routine for multivariate time
- * series. A kernel function handles the range parameter.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * Moving average preprocessing routine for multivariate time series. A kernel function handles the range
+ * parameter.
+ *
  * @author Juergen Bernard
  * @version 1.06
+ * @since 2017
  */
 public class MovingAverage extends DimensionBasedTimeSeriesMultivariateProcessor {
 

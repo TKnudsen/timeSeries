@@ -1,21 +1,11 @@
 package com.github.TKnudsen.timeseries.operations.tools;
 
 /**
- * <p>
- * Title: TimeConstants
- * </p>
- * 
- * <p>
- * Description: some constants in the temporal domain. users are asked to
- * validate the precision of information.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * some constants in the temporal domain. users are asked to validate the precision of information.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class TimeConstants {
 

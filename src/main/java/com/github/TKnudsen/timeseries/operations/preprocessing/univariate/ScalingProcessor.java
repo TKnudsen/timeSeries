@@ -13,17 +13,14 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
  * <p>
  * ScalingProcessor
  * </p>
- * 
+ *
  * <p>
  * Scales the value domain of time series using a given factor.
  * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2010-2020
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2010
  */
 public class ScalingProcessor extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

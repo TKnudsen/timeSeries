@@ -18,29 +18,15 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 import com.github.TKnudsen.timeseries.operations.transformations.descriptors.ITimeSeriesDescriptorInverseFunction;
 
 /**
- * <p>
- * Title: PiecewiseAggregateApproximationDescriptor
- * </p>
- * 
- * <p>
- * Description: Piecewise Aggregate Approximation (PAA) was proposed by Keogh et
- * al. in the following publication:
- * 
- * Keogh, E,. Chakrabarti, K,. Pazzani, M. and Mehrotra.: Dimensionality Reduction
- * for Fast Similarity Search in Large Time Series Databases. Journal of
- * Knowledge and Information Systems, 2000.
- * 
- * The algorithm aggregates the values of a time series according to a constant
- * time interval (here: quantization). Thus, the algorithm is sensitive to the
- * value domain, but not to the temporal domain.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
+ * Piecewise Aggregate Approximation (PAA) was proposed by Keogh et al. in the following publication: Keogh, E,.
+ * Chakrabarti, K,. Pazzani, M. and Mehrotra.: Dimensionality Reduction for Fast Similarity Search in Large Time
+ * Series Databases. Journal of Knowledge and Information Systems, 2000. The algorithm aggregates the values of a
+ * time series according to a constant time interval (here: quantization). Thus, the algorithm is sensitive to
+ * the value domain, but not to the temporal domain.
+ *
  * @author Juergen Bernard
  * @version 1.05
+ * @since 2016
  */
 public class PiecewiseAggregateApproximationDescriptor
 		implements INumericFeatureVectorDescriptor<ITimeSeriesUnivariate>, ITimeSeriesDescriptorInverseFunction {

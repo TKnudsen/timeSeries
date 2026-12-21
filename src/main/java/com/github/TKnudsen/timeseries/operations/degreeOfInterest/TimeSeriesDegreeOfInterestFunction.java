@@ -10,19 +10,13 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * 
- * timeSeries
+ * A function that computes an "interestingness" for a collection of values.
  *
- * Copyright: (c) 2017-2018 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
- * A function that computes an "interestingness" for a collection of values.<br>
- * <br>
  * The default value domain is [0...1] as this allows an easy combination of
- * several (weighted) interestingness functions.<br>
- * 
+ * several (weighted) interestingness functions.
+ *
  * @version 1.03
+ * @since 2017
  */
 
 public abstract class TimeSeriesDegreeOfInterestFunction implements IDegreeOfInterestFunction<ITimeSeriesUnivariate> {

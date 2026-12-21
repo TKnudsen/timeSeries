@@ -14,20 +14,9 @@ import com.github.TKnudsen.timeseries.operations.workflow.multivariate.TimeSerie
 import com.github.TKnudsen.timeseries.operations.workflow.univariate.TimeSeriesUnivariateDataMiningWorkflow;
 
 /**
- * <p>
- * Title: JsonWorkflowLoader
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class JsonWorkflowLoader {
 

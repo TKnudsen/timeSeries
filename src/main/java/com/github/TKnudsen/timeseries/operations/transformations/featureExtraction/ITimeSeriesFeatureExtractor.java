@@ -5,20 +5,11 @@ import com.github.TKnudsen.ComplexDataObject.model.transformations.featureExtrac
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: ITimeSeriesFeatureExtractor
- * </p>
- * 
- * <p>
- * Description: Basic interface for feature extractors from time series data
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * Basic interface for feature extractors from time series data
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public interface ITimeSeriesFeatureExtractor<TS extends ITimeSeries<?>> extends IFeatureExtractor<TS, NumericalFeature> {
 

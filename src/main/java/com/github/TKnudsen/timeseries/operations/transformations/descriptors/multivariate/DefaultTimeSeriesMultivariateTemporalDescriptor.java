@@ -8,20 +8,9 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: DefaultTimeSeriesMultivariateTemporalDescriptor
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2017
  */
 public class DefaultTimeSeriesMultivariateTemporalDescriptor extends DefaultTimeSeriesMultivariateDescriptor {
 

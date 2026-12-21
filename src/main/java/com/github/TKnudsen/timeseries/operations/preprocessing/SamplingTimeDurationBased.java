@@ -8,21 +8,12 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: SamplingTimeDurationBased
- * </p>
- * 
- * <p>
- * Description: applies sampling based on a given time duration. all time-value
- * pairs within an interval less than the duration are removed successively.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * applies sampling based on a given time duration. all time-value pairs within an interval less than the
+ * duration are removed successively.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public abstract class SamplingTimeDurationBased<TS extends ITimeSeries<?>> extends TimeSeriesProcessor<TS> {
 

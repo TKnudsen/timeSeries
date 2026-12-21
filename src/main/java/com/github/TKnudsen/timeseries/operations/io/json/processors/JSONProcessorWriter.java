@@ -6,20 +6,9 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: JSONProcessorWriter
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class JSONProcessorWriter {
 

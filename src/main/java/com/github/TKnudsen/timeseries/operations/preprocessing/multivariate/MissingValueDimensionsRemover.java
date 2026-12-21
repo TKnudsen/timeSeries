@@ -11,18 +11,12 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * 
- * TimeSeries
- *
- * Copyright: (c) 2015-2018 Juergen Bernard,
- * https://github.com/TKnudsen/TimeSeries<br>
- * 
  * MissingValueDimensionsRemover is a pre-processing routine that removes
  * dimensions with more % missing values as defined by a threshold
  *
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2015
  */
 public class MissingValueDimensionsRemover extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 

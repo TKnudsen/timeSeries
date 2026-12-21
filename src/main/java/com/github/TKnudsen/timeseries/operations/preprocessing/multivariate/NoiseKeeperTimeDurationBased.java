@@ -10,20 +10,12 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.multivariate.dimensionBased.DimensionBasedTimeSeriesMultivariateProcessor;
 
 /**
- * 
- * timeSeries
- *
- * Copyright: (c) 2016-2018 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
  * removes the signal of a time series and preserves the noise. the signal is
  * calculated with a moving average routine.
  *
- * 
  * @author Juergen Bernard
- * 
  * @version 1.03
+ * @since 2016
  */
 public class NoiseKeeperTimeDurationBased extends DimensionBasedTimeSeriesMultivariateProcessor {
 

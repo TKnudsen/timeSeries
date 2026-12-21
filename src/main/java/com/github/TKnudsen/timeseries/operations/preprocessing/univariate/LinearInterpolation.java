@@ -13,22 +13,12 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 
 /**
- * <p>
- * Title: LinearInterpolation
- * </p>
- * 
- * <p>
- * Description: interpolates a time series with a given quantization. If a local
- * observed quantization in the time series exceeds the range of the given time
- * interval, new timestamps are added (by means of interpolation).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2018
- * </p>
- * 
+ * interpolates a time series with a given quantization. If a local observed quantization in the time series
+ * exceeds the range of the given time interval, new timestamps are added (by means of interpolation).
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2015
  */
 public class LinearInterpolation extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

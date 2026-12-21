@@ -9,20 +9,11 @@ import com.github.TKnudsen.ComplexDataObject.data.uncertainty.string.LabelUncert
 import com.github.TKnudsen.timeseries.data.uncertainty.IUncertaintyAtTimeStamp;
 
 /**
- * <p>
- * Title: UnivariateSymbolicUncertaintyTimeSeries
- * </p>
- * 
- * <p>
- * Description: Uncertainty data model for univariate symbolic time series.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2018
- * </p>
- * 
+ * Uncertainty data model for univariate symbolic time series.
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public class UnivariateSymbolicUncertaintyTimeSeries extends UnivariateSymbolicTimeSeries
 		implements IUncertaintyAtTimeStamp<LabelUncertainty> {

@@ -11,21 +11,9 @@ import com.github.TKnudsen.timeseries.data.ITemporalLabeling;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesLabelingTools;
 
 /**
- * <p>
- * Title: TimeSeriesFeatureVectorLabelingProcessor
- * </p>
- *
- * <p>
- * Description:
- * </p>
- *
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- *
  * @author Juergen Bernard
  * @version 1.03
- * 
+ * @since 2016
  */
 public class TimeSeriesFeatureVectorLabelingProcessor implements IDataProcessor<NumericalFeatureVector> {
 

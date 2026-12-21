@@ -10,20 +10,9 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: MissingValueRemover
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public class MissingValueRemover extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 

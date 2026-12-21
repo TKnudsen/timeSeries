@@ -7,19 +7,10 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: TimeQuantizationTools
- * </p>
- * 
- * <p>
- * Description: little helpers that assess differences between time series.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * little helpers that assess differences between time series.
+ *
  * @author Juergen Bernard
+ * @since 2017
  */
 public class TimeSeriesComparisonTools {
 

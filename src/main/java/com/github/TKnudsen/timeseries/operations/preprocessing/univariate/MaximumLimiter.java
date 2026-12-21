@@ -9,16 +9,9 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: MaximumLimiter
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2023
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2023
  */
 public class MaximumLimiter extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

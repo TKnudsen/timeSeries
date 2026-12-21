@@ -13,20 +13,11 @@ import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.io.json.ObjectMapperFactory;
 
 /**
- * <p>
- * Title: JSONTimeSeriesLoader
- * </p>
- * 
- * <p>
- * Description: loads time series objects stored as JSON
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * loads time series objects stored as JSON
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class JSONTimeSeriesLoader {
 

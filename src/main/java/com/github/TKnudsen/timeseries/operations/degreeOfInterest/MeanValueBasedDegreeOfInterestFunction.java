@@ -8,18 +8,13 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.ValueMeanFeatureExtractor;
 
 /**
- * 
- * timeSeries<br>
- * https://github.com/TKnudsen/timeSeries<br>
- * Copyright: Copyright (c) 2017-2018, <br>
- * <br>
- * 
  * The mean of the value domaines of individual {@link ITimeSeriesUnivariate}
  * are used for the creation of interestingness scores. The value domain is
  * [0...1] as this allows an easy combination of weighted interestingness
- * functions<br>
- * 
+ * functions
+ *
  * @version 1.02
+ * @since 2017
  */
 public class MeanValueBasedDegreeOfInterestFunction extends TimeSeriesDegreeOfInterestFunction {
 

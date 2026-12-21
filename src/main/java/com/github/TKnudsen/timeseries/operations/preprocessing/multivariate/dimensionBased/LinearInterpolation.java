@@ -10,23 +10,13 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTo
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: LinearInterpolation
- * </p>
- * 
- * <p>
- * Description: Linear interpolation preprocessing routine for multivariate time
- * series. If a local observed quantization in the time series exceeds the range
- * of the given time interval, new timestamps are added (by means on
+ * Linear interpolation preprocessing routine for multivariate time series. If a local observed quantization in
+ * the time series exceeds the range of the given time interval, new timestamps are added (by means on
  * interpolation).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2017
  */
 public class LinearInterpolation extends DimensionBasedTimeSeriesMultivariateProcessor {
 

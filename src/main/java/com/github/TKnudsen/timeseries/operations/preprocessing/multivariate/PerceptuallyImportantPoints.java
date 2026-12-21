@@ -16,24 +16,18 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * 
  * Routine that considers extreme points in a time series most relevant.
  * According to the principle of human perception. Can be used for data
  * reduction purposes. The timeseries is subsequently reduced to the size of a
  * given pipCount.
- * 
  *
  * In accordance to Chung, F.L., Fu, T.C., Luk, R., Ng, V., Flexible Time Series
  * Pattern Matching Based on Perceptually Important Points. In: Workshop on
  * Learning from Temporal and Spatial Data at IJCAI (2001) 1-7
  *
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2016
  */
 public class PerceptuallyImportantPoints extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 

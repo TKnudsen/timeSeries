@@ -4,21 +4,11 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.ITimeSeriesFeatureExtractor;
 
 /**
- * <p>
- * Title: ITimeSeriesMultivariateFeatureExtractor
- * </p>
- * 
- * <p>
- * Description: Basic interface for feature extractors from multivariate time
- * series data
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * Basic interface for feature extractors from multivariate time series data
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public interface ITimeSeriesMultivariateFeatureExtractor extends ITimeSeriesFeatureExtractor<ITimeSeriesMultivariate> {
 

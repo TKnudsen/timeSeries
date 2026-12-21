@@ -14,21 +14,12 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariate
- * </p>
- * 
- * <p>
- * Description: Models a multivariate time series with Double values. Expects
- * the individual timeSeries to have identical time stamps.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * Models a multivariate time series with Double values. Expects the individual timeSeries to have identical time
+ * stamps.
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2016
  */
 public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 

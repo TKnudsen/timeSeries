@@ -7,17 +7,12 @@ import java.util.Map;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * 
- * timeSeries<br>
- * https://github.com/TKnudsen/timeSeries<br>
- * Copyright: Copyright (c) 2017-2018, <br>
- * <br>
- * 
  * The index of any {@link ITimeSeriesUnivariate} in the List is used for the
  * creation of interestingness scores. The value domain is [0...1] as this
- * allows an easy combination of weighted interestingness functions.<br>
- * 
+ * allows an easy combination of weighted interestingness functions.
+ *
  * @version 1.01
+ * @since 2017
  */
 public class DefaultOrderDegreeOfInterestFunction extends TimeSeriesDegreeOfInterestFunction {
 

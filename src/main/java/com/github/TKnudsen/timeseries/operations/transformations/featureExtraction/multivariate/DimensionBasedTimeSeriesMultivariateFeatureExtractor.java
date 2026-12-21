@@ -14,22 +14,12 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.univariate.ITimeSeriesUnivariateFeatureExtractor;
 
 /**
- * <p>
- * Title: DimensionBasedTimeSeriesMultivariateFeatureExtractor
- * </p>
- * 
- * <p>
- * Description: Helper class for all MultivariateTimeSeries FeatureExtractors
- * that first extract values from all dimensions of the MVTS (the
- * TimeSeriesUnivariate).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * Helper class for all MultivariateTimeSeries FeatureExtractors that first extract values from all dimensions of
+ * the MVTS (the TimeSeriesUnivariate).
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public abstract class DimensionBasedTimeSeriesMultivariateFeatureExtractor implements ITimeSeriesMultivariateFeatureExtractor {
 

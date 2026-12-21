@@ -6,20 +6,11 @@ import java.util.List;
 import com.github.TKnudsen.timeseries.data.ITimeValuePair;
 
 /**
- * <p>
- * Title: TimeValuePairTools
- * </p>
- * 
- * <p>
- * Description: Little helpers for time-value pairs.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2017
- * </p>
- * 
+ * Little helpers for time-value pairs.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2015
  */
 public class TimeValuePairTools {
 

@@ -15,29 +15,15 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: PerceptualImportantPoints
- * </p>
- * 
- * <p>
- * Description: Perceptual important points preprocessing routine wich can be
- * used for data reduction purposes. The timeseries to be processed is
- * subsequently reduced to the size of a given pipCount. The criterion of
- * reduction is based on the preservation of perceived points (min/max values).
- * 
- * The implementation of the algorithm is in accordance to the publication
- * 
- * Chung, F.L., Fu, T.C., Luk, R., Ng, V., Flexible Time Series Pattern Matching
- * Based on Perceptually Important Points. In: Workshop on Learning from
- * Temporal and Spatial Data at IJCAI (2001) 1-7
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
+ * Perceptual important points preprocessing routine wich can be used for data reduction purposes. The timeseries
+ * to be processed is subsequently reduced to the size of a given pipCount. The criterion of reduction is based
+ * on the preservation of perceived points (min/max values). The implementation of the algorithm is in accordance
+ * to the publication Chung, F.L., Fu, T.C., Luk, R., Ng, V., Flexible Time Series Pattern Matching Based on
+ * Perceptually Important Points. In: Workshop on Learning from Temporal and Spatial Data at IJCAI (2001) 1-7
+ *
  * @author Juergen Bernard
  * @version 1.08
+ * @since 2016
  */
 public class PerceptuallyImportantPoints extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

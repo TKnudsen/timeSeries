@@ -8,12 +8,9 @@ package com.github.TKnudsen.timeseries.operations.preprocessing.univariate;
  * Equivalent to {@code new ValueRemover(Double.NaN)} but communicates intent
  * more clearly at the call site.
  *
- * <p>
- * Copyright: Copyright (c) 2015-2026
- * </p>
- *
  * @author Juergen Bernard
  * @version 2.1 refactored to extend ValueRemover
+ * @since 2015
  * @see ValueRemover
  */
 public class MissingValueRemover extends ValueRemover {

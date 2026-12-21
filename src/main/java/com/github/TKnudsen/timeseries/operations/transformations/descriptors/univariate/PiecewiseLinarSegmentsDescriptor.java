@@ -13,30 +13,15 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: PiecewiseLinarSegmentsDescriptor
- * </p>
- * 
- * <p>
- * Description: Piecewise Linear Segments Descriptor implementation combining
- * the notion of Keoghs Piecewise Linear Approximation representation with the
- * Perceptually Important Points algorithm (used for the calculation of
- * segments).
- * 
- * EJ Keogh, MJ Pazzani: An enhanced representation of time series which allows
- * fast and accurate classification, clustering and relevance feedback, KDD,
- * 1998.
- * 
- * Based on the result of the PIP descriptor linear segments are used to create
- * the descriptor. Each linear segment is represented by it's temporal trend.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * Piecewise Linear Segments Descriptor implementation combining the notion of Keoghs Piecewise Linear
+ * Approximation representation with the Perceptually Important Points algorithm (used for the calculation of
+ * segments). EJ Keogh, MJ Pazzani: An enhanced representation of time series which allows fast and accurate
+ * classification, clustering and relevance feedback, KDD, 1998. Based on the result of the PIP descriptor linear
+ * segments are used to create the descriptor. Each linear segment is represented by it's temporal trend.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2016
  */
 public class PiecewiseLinarSegmentsDescriptor extends PerceptuallyImporantPointsDescriptor {
 

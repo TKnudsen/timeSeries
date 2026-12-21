@@ -6,20 +6,11 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * <p>
- * Title: ObjectMapperFactory
- * </p>
- * 
- * <p>
- * Description: creates (singleton ObjectMapper)
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * creates (singleton ObjectMapper)
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class ObjectMapperFactory {
 

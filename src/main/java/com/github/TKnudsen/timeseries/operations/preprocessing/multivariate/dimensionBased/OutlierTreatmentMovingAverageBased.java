@@ -9,22 +9,12 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.univariate.MovingAverage;
 
 /**
- * <p>
- * Title: OutlierTreatmentMovingAverageBased
- * </p>
- * 
- * <p>
- * Description: Replaces values that are farer away from the calculated moving
- * average than a given standard deviation ratio. Replaces with the minimum
- * maximum value that is still allowed. The temporal domain is untouched.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * Replaces values that are farer away from the calculated moving average than a given standard deviation ratio.
+ * Replaces with the minimum maximum value that is still allowed. The temporal domain is untouched.
+ *
  * @author Juergen Bernard
  * @version 1.08
+ * @since 2017
  */
 public class OutlierTreatmentMovingAverageBased extends DimensionBasedTimeSeriesMultivariateProcessor {
 

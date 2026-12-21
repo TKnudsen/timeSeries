@@ -56,12 +56,9 @@ import com.github.TKnudsen.timeseries.operations.prediction.TimeSeriesPrediction
  * Thread safety: all methods are state-less and safe for concurrent use.
  * </p>
  *
- * <p>
- * Copyright: Copyright (c) 2015-2026
- * </p>
- *
  * @author Juergen Bernard
  * @version 2.0 revised February 2026
+ * @since 2015
  */
 public final class TimeSeriesTools {
 

@@ -12,20 +12,9 @@ import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 
 /**
- * <p>
- * Title: EquidistanceProvider
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class EquidistanceProvider implements IDataTransformation<ITimeSeriesUnivariate, ITimeSeriesUnivariate> {
 

@@ -12,19 +12,16 @@ import com.github.TKnudsen.timeseries.data.uncertainty.ITimeSeriesValueUncertain
  * <p>
  * timeSeries
  * </p>
- * 
+ *
  * <p>
  * Basic class for calculations of value uncertainty information. The measure
  * can be attached to a process that produces uncertainties using the listener
  * concept.
  * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.10
+ * @since 2017
  */
 public abstract class TimeSeriesUncertaintyMeasure<TS extends ITimeSeries<?>, U extends IValueUncertainty, VU>
 		extends ComplexDataObject

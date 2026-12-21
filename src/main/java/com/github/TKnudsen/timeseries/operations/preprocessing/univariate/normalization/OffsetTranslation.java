@@ -10,26 +10,14 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: OffsetTranslation
- * </p>
- * 
  * *
- * <p>
- * Description: Normalization routine that subtracts the time series's mean
- * value.
- * 
- * The routine is one of the classical normalization approaches used in many of
- * Eamonn Keogh's works, including his tutorial "Introduction to Time Series
- * Mining".
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2010-2018
- * </p>
- * 
+ * Normalization routine that subtracts the time series's mean value. The routine is one of the classical
+ * normalization approaches used in many of Eamonn Keogh's works, including his tutorial "Introduction to Time
+ * Series Mining".
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2010
  */
 public class OffsetTranslation extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

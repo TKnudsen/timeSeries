@@ -9,20 +9,9 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: MinNormalization
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2016
  */
 public class MinNormalization extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

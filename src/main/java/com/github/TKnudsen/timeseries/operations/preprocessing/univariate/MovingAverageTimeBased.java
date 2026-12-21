@@ -13,20 +13,12 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * 
- * timeSeries
- *
- * Copyright: (c) 2016-2025 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
  * Moving average with a temporal kernel function. Presumes that the time series
  * is ordered.
  *
- * 
  * @author Juergen Bernard
- * 
  * @version 1.03
+ * @since 2016
  */
 public class MovingAverageTimeBased extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

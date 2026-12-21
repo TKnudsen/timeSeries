@@ -8,21 +8,12 @@ import com.github.TKnudsen.ComplexDataObject.data.time.TimeInterval;
 import com.github.TKnudsen.timeseries.data.primitives.TimeIntervalLabel;
 
 /**
- * <p>
- * Title: ITemporalLabeling
- * </p>
- * 
- * <p>
- * Description: models labeling tasks for time-oriented data
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * models labeling tasks for time-oriented data
+ *
  * @author Juergen Bernard
- * @deprecated labeling behavior too complex. needs refinement.
  * @version 1.04
+ * @since 2017
+ * @deprecated labeling behavior too complex. needs refinement.
  */
 public interface ITemporalLabeling<O extends Object> {
 

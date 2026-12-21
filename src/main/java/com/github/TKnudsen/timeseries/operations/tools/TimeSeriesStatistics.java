@@ -34,12 +34,9 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
  * statistical information.
  * </p>
  *
- * <p>
- * Copyright: Copyright (c) 2012-2026
- * </p>
- *
  * @author Juergen Bernard
  * @version 2.0 revised in February 2026
+ * @since 2012
  */
 public class TimeSeriesStatistics extends DescriptiveStatistics {
 

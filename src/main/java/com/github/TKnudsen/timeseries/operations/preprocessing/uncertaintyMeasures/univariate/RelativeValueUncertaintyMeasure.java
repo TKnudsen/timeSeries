@@ -17,15 +17,12 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
  * by the bounds of the value domain of the original time series. For every
  * timestamp the relative changes are collected and represented as a
  * {@link ValueUncertainty}.
- * 
+ *
  * Can handle time stamps that are removed.
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.07
+ * @since 2017
  */
 public class RelativeValueUncertaintyMeasure extends TimeSeriesUnivariateUncertaintyMeasure {
 

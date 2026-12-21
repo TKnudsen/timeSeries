@@ -15,21 +15,11 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.primitives.TimeValuePairTools;
 
 /**
- * <p>
- * Title: TimeSeriesWithTimeValuePairs
- * </p>
- * 
- * <p>
- * Description: Abstract time series class for data structured w.r.t. time
- * (time-value pairs).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2017
- * </p>
- * 
+ * Abstract time series class for data structured w.r.t. time (time-value pairs).
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public abstract class TimeSeriesWithTimeValuePairs<T> implements ITimeSeries<T>, IKeyValueProvider<Object> {
 

@@ -8,22 +8,12 @@ import com.github.TKnudsen.timeseries.data.univariate.symbolic.ISymbolicTimeSeri
 import com.github.TKnudsen.timeseries.data.univariate.symbolic.UnivariateSymbolicTimeSeries;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariateLabeled
- * </p>
- * 
- * <p>
- * Description: Extends a TimeSeriesMultivariate with a data model for labels.
- * Implementation is based on a symbolic univariate time series for the label
- * information.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * Extends a TimeSeriesMultivariate with a data model for labels. Implementation is based on a symbolic
+ * univariate time series for the label information.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2016
  */
 public class TimeSeriesMultivariateLabeled extends TimeSeriesMultivariate {
 
