@@ -22,7 +22,7 @@ import com.github.TKnudsen.timeseries.operations.transformations.descriptors.uni
 
 /**
  * <p>
- * Rejects non-positive active temporal steps and preserves existing resampling endpoints and Fourier outputs.
+ * Rejects non-positive active temporal steps and preserves existing resampling endpoints and verifies unitary Fourier normalization.
  * </p>
  *
  * @version 1.0
@@ -106,12 +106,12 @@ public class TemporalStepValidationTest {
 	}
 
 	@Test
-	public void existingFourierCoefficientsRemainUnchanged() {
+	public void fourierCoefficientsUseUnitaryNormalization() {
 		var descriptor = new FourierTransformDescriptor(2);
 		descriptor.setUseRealFeatures(true);
 		descriptor.setUseImaginaryFeatures(false);
 		var constant = new TimeSeriesUnivariate(List.of(0L, 1L, 2L, 3L), List.of(1d, 1d, 1d, 1d));
-		assertArrayEquals(new double[] { 4 / Math.sqrt(3), 1 / Math.sqrt(3) },
+		assertArrayEquals(new double[] { 2, 0 },
 				descriptor.transform(constant).getFirst().getVector(), 1e-12);
 	}
 
