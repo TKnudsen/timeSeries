@@ -12,8 +12,8 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
  * {@link DescriptiveStatistics}.
  *
  * <p>
- * All NaN values are excluded on construction. Cached values for mean, median,
- * and count are invalidated on {@link #addValue(double)}.
+ * Null and NaN values are excluded on construction. Statistics are calculated
+ * from the current observations, including after inherited mutation methods.
  * </p>
  *
  * <p>
@@ -44,11 +44,6 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 public class TimeSeriesStatistics extends DescriptiveStatistics {
 
 	private static final long serialVersionUID = 4808087357785247611L;
-
-	// Cached values - invalidated on addValue()
-	private double cachedMean = Double.NaN;
-	private double cachedMedian = Double.NaN;
-	private int cachedCount = -1;
 
 	/**
 	 * Constructs statistics from a time series. NaN values are excluded.
@@ -81,20 +76,8 @@ public class TimeSeriesStatistics extends DescriptiveStatistics {
 				super.addValue(value);
 	}
 
-	@Override
-	public void addValue(double v) {
-		invalidateCache();
-		super.addValue(v);
-	}
-
-	private void invalidateCache() {
-		this.cachedMean = Double.NaN;
-		this.cachedMedian = Double.NaN;
-		this.cachedCount = -1;
-	}
-
 	/**
-	 * Returns the sample mean. Cached after first computation.
+	 * Returns the current sample mean.
 	 *
 	 * <p>
 	 * Note: this is an equally-weighted sample mean. For irregular time series
@@ -106,31 +89,25 @@ public class TimeSeriesStatistics extends DescriptiveStatistics {
 	 */
 	@Override
 	public double getMean() {
-		if (Double.isNaN(cachedMean))
-			cachedMean = super.getMean();
-		return cachedMean;
+		return super.getMean();
 	}
 
 	/**
-	 * Returns the median (50th percentile). Cached after first computation.
+	 * Returns the current median (50th percentile).
 	 *
 	 * @return the median, or NaN if no values present
 	 */
 	public double getMedian() {
-		if (Double.isNaN(cachedMedian))
-			cachedMedian = super.getPercentile(50.0);
-		return cachedMedian;
+		return super.getPercentile(50.0);
 	}
 
 	/**
-	 * Returns the number of non-NaN values. Cached after first computation.
+	 * Returns the current number of stored observations.
 	 *
 	 * @return the count of valid values
 	 */
 	public int getCount() {
-		if (cachedCount == -1)
-			cachedCount = getValues().length;
-		return cachedCount;
+		return Math.toIntExact(getN());
 	}
 
 	/**
