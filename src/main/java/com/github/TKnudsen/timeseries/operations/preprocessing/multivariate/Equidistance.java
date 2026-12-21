@@ -97,9 +97,6 @@ public class Equidistance extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 			quantization = timeStampQuantizationTuple.quantization;
 		}
 
-		System.out.println("quantization: " + quantization);
-		System.out.println("start timestamp: " + startTimeStampToUse);
-
 		applyEquidistance(timeSeries, startTimeStampToUse, quantization);
 		this.quantizationAppliedLast = quantization;
 	}

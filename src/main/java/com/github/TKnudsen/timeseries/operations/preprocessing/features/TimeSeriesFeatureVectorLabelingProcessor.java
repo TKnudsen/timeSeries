@@ -1,6 +1,7 @@
 package com.github.TKnudsen.timeseries.operations.preprocessing.features;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 import com.github.TKnudsen.ComplexDataObject.data.features.numericalData.NumericalFeatureVector;
 import com.github.TKnudsen.ComplexDataObject.data.interfaces.IDObject;
@@ -28,14 +29,16 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesLabelingTools;
  */
 public class TimeSeriesFeatureVectorLabelingProcessor implements IDataProcessor<NumericalFeatureVector> {
 
+	private static final Logger logger = Logger.getLogger(TimeSeriesFeatureVectorLabelingProcessor.class.getName());
+
 	private String classLabelName = "class";
 	private String timeStampAttribute = "StartTime";
 
 	public TimeSeriesFeatureVectorLabelingProcessor(String classLabelName) {
 		this.classLabelName = classLabelName;
 
-		System.err.println(
-				"TimeSeriesFeatureVectorLabelingProcessor works on the attribute StartTime. This, hoever, may have been changed to TimeStamp.");
+		logger.warning(
+				"TimeSeriesFeatureVectorLabelingProcessor works on the attribute StartTime, which may have been changed to TimeStamp.");
 	}
 
 	public TimeSeriesFeatureVectorLabelingProcessor(String classLabelName, String timeStampAttribute) {

@@ -1,6 +1,7 @@
 package com.github.TKnudsen.timeseries.operations.preprocessing.univariate;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 import com.github.TKnudsen.ComplexDataObject.model.processors.IDataProcessor;
 import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.DataProcessingCategory;
@@ -18,6 +19,8 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
  * @version 1.01
  */
 public class MissingValueReplacer extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
+
+	private static final Logger logger = Logger.getLogger(MissingValueReplacer.class.getName());
 
 	private Double missingValueIndicator;
 	private double defaultValue;
@@ -41,7 +44,7 @@ public class MissingValueReplacer extends TimeSeriesProcessor<ITimeSeriesUnivari
 			if (data.get(i) == null)
 				throw new IllegalStateException("TimeSeries is null");
 			if (data.get(i).isEmpty())
-				System.err.println(getClass().getSimpleName() + ": time series is empty, ignore");
+				logger.warning(getClass().getSimpleName() + ": time series is empty, ignoring");
 			process(data.get(i));
 		}
 	}

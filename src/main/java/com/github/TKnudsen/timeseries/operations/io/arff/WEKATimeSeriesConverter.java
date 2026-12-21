@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.logging.Logger;
 
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.multivariate.TimeSeriesMultivariateFactory;
@@ -33,6 +34,8 @@ import weka.core.Instances;
  * @version 1.01
  */
 public class WEKATimeSeriesConverter {
+
+	private static final Logger logger = Logger.getLogger(WEKATimeSeriesConverter.class.getName());
 
 	/**
 	 * converts a multivariate time series to an Instances object.
@@ -150,16 +153,14 @@ public class WEKATimeSeriesConverter {
 
 		// add labels if class attribute exists
 		if (instances.classIndex() >= 0) {
-			System.out.println(
-					"WEKATimeSeriesConverter.toTimeSeriesMultivariate: class index detected. creating a labeled time series");
+			logger.fine("toTimeSeriesMultivariate: class index detected, creating a labeled time series");
 
 			return labeledTimeSeries(instances, timeSeries, instances.classIndex());
 		} else {
 			for (int i = 0; i < instances.numAttributes(); i++)
 				if (instances.attribute(i).name().equals("class") || instances.attribute(i).name().equals("Class")
 						|| instances.attribute(i).name().equals("CLASS")) {
-					System.out.println(
-							"WEKATimeSeriesConverter.toTimeSeriesMultivariate: class attribute detected. creating a labeled time series");
+					logger.fine("toTimeSeriesMultivariate: class attribute detected, creating a labeled time series");
 
 					return labeledTimeSeries(instances, timeSeries, i);
 				}

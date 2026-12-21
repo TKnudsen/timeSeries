@@ -175,9 +175,6 @@ public abstract class TimeSeriesWithTimeValuePairs<T> implements ITimeSeries<T>,
 
 	private int interpolationSearch(int indexStart, int indexEnd, long timeStamp, boolean requireExactMatch)
 			throws IllegalArgumentException {
-		if (indexStart > indexEnd)
-			System.out.println("Debug: this must be fixed for the next release!");
-
 		if (indexStart == indexEnd)
 			return indexStart;
 
