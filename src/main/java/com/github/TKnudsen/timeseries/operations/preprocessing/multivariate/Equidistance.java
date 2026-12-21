@@ -46,6 +46,8 @@ public class Equidistance extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 		this.greatestCommonDivisor = greatestCommonDivisor;
 		this.startAtFirstTimeStamp = startAtFirstTimeStamp;
 		this.useExternalQuantization = useExternalQuantization;
+		if (useExternalQuantization && quantization <= 0)
+			throw new IllegalArgumentException("Quantization must be positive");
 		this.quantization = quantization;
 	}
 
@@ -84,6 +86,9 @@ public class Equidistance extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 		} else {
 			quantizationGuesses = Arrays.asList(quantization);
 		}
+
+		if (quantization <= 0)
+			throw new IllegalArgumentException("Quantization must be positive");
 
 		if (!startAtFirstTimeStamp) {
 			TimeStampQuantizationTuple<Long, Long> timeStampQuantizationTuple = TimeQuantizationTools
@@ -278,6 +283,8 @@ public class Equidistance extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 	}
 
 	public void setQuantization(long quantization) {
+		if (quantization <= 0)
+			throw new IllegalArgumentException("Quantization must be positive");
 		this.quantization = quantization;
 
 		this.useExternalQuantization = true;

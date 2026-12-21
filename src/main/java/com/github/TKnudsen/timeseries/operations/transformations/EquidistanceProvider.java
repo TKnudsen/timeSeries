@@ -9,6 +9,7 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.
 import com.github.TKnudsen.ComplexDataObject.model.transformations.IDataTransformation;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
+import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 
 /**
  * <p>
@@ -33,12 +34,14 @@ public class EquidistanceProvider implements IDataTransformation<ITimeSeriesUniv
 	private ValueAscertainType type;
 
 	public EquidistanceProvider(TimeDuration equidistance, ValueAscertainType type) {
+		TimeDurationTools.requirePositiveDuration(equidistance);
 		this.equidistance = equidistance;
 		this.type = type;
 	}
 
 	@Override
 	public List<ITimeSeriesUnivariate> transform(ITimeSeriesUnivariate input) {
+		TimeDurationTools.requirePositiveDuration(equidistance);
 
 		List<ITimeSeriesUnivariate> resultList = new ArrayList<>();
 
