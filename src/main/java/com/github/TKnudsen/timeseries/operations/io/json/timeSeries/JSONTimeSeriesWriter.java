@@ -54,13 +54,7 @@ public class JSONTimeSeriesWriter {
 			FileTools.createParentDirectory(file);
 		// file.getParentFile().mkdirs();
 
-		try {
-			mapper.writeValue(file, ts);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		return;
+		mapper.writeValue(file, ts);
 	}
 
 	public static void writeTSListToFile(List<ITimeSeriesUnivariate> tsList, String fileName) throws IOException {
@@ -72,12 +66,6 @@ public class JSONTimeSeriesWriter {
 			FileTools.createParentDirectory(file);
 			//file.getParentFile().mkdirs();
 
-		try {
-			mapper.writeValue(file, tsList);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
-		return;
+		mapper.writeValue(file, tsList);
 	}
 }
