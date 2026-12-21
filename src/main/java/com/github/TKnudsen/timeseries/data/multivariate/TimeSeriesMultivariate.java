@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -152,7 +153,7 @@ public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 
 	@Override
 	public int size() {
-		return getFirstTimeseriesUnivariate().size();
+		return timeSeriesUnivariateList.isEmpty() ? 0 : getFirstTimeseriesUnivariate().size();
 	}
 
 	@Override
@@ -329,7 +330,7 @@ public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 	@Override
 	public ITimeSeriesUnivariate getTimeSeries(String attributeName) {
 		for (ITimeSeriesUnivariate tsu : this.timeSeriesUnivariateList)
-			if (tsu.getName().equals(attributeName))
+			if (Objects.equals(tsu.getName(), attributeName))
 				return tsu;
 
 		return null;
