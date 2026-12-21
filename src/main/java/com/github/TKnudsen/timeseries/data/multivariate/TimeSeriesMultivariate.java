@@ -1,6 +1,10 @@
 package com.github.TKnudsen.timeseries.data.multivariate;
 
+import java.util.AbstractMap;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Map.Entry;
+import java.util.NoSuchElementException;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -124,6 +128,11 @@ public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 			if (timeSeriesUnivariateList.get(i).size() != size())
 				throw new IllegalArgumentException("TimeSeriesMultivariate: time series have different sizes");
 
+		List<Long> timestamps = getFirstTimeseriesUnivariate().getTimestamps();
+		for (int i = 1; i < timeSeriesUnivariateList.size(); i++)
+			if (!timestamps.equals(timeSeriesUnivariateList.get(i).getTimestamps()))
+				throw new IllegalArgumentException("TimeSeriesMultivariate: time series out of sync");
+
 		// dimensionality = getFirstTimeseriesUnivariate().size();
 		// dimensionality = timeSeriesUnivariateList.size();
 
@@ -148,7 +157,7 @@ public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 
 	@Override
 	public boolean isEmpty() {
-		return timeSeriesUnivariateList.isEmpty();
+		return timeSeriesUnivariateList.isEmpty() || getFirstTimeseriesUnivariate().isEmpty();
 	}
 
 	@Override
@@ -197,12 +206,38 @@ public class TimeSeriesMultivariate implements ITimeSeriesMultivariate {
 		return getFirstTimeseriesUnivariate().getTimestamps();
 	}
 
+	/**
+	 * Returns the historical channel-major matrix: each list contains one channel's
+	 * observations. Use {@link #getValue(int)} or {@link #iterator()} for timestamp rows.
+	 *
+	 * @return channel values in channel order
+	 */
 	@Override
 	public List<List<Double>> getValues() {
 		List<List<Double>> values = new ArrayList<>();
 		for (int i = 0; i < timeSeriesUnivariateList.size(); i++)
 			values.add(timeSeriesUnivariateList.get(i).getValues());
 		return Collections.unmodifiableList(values);
+	}
+
+	@Override
+	public Iterator<Entry<Long, List<Double>>> iterator() {
+		return new Iterator<>() {
+			private int index;
+
+			@Override
+			public boolean hasNext() {
+				return !isEmpty() && index < size();
+			}
+
+			@Override
+			public Entry<Long, List<Double>> next() {
+				if (!hasNext())
+					throw new NoSuchElementException();
+				int current = index++;
+				return new AbstractMap.SimpleEntry<>(getTimestamp(current), getValue(current));
+			}
+		};
 	}
 
 	@Override
