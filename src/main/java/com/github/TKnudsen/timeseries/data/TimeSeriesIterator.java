@@ -4,6 +4,7 @@ import java.util.AbstractMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.NoSuchElementException;
 
 class TimeSeriesIterator<V> implements Iterator<Entry<Long, V>> {
 
@@ -40,7 +41,7 @@ class TimeSeriesIterator<V> implements Iterator<Entry<Long, V>> {
 
 			return new AbstractMap.SimpleEntry<Long, V>(timeStamp, v);
 		} else
-			return null;
+			throw new NoSuchElementException();
 	}
 
 	@Override

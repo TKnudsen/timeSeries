@@ -88,10 +88,14 @@ public abstract class TimeSeries<V> implements ITimeSeries<V> {
 		if (timeStamps.size() != values.size())
 			throw new IllegalArgumentException(getClass().getSimpleName() + ": size mismatch (" + timeStamps.size()
 					+ " vs " + values.size() + ")");
-		for (int i = 0; i < timeStamps.size() - 1; i++)
-			if (timeStamps.get(i) >= timeStamps.get(i + 1))
+		for (int i = 0; i < timeStamps.size(); i++) {
+			Long timestamp = timeStamps.get(i);
+			if (timestamp == null)
+				throw new IllegalArgumentException(getClass().getSimpleName() + ": timestamps must not be null");
+			if (i > 0 && timeStamps.get(i - 1) >= timestamp)
 				throw new IllegalArgumentException(
 						getClass().getSimpleName() + ": timestamps must be strictly ascending and unique");
+		}
 	}
 
 	protected final void resetHash() {
