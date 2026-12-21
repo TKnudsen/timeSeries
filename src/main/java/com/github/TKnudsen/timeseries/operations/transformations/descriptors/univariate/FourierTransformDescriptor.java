@@ -4,11 +4,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.apache.commons.math3.complex.Complex;
+import org.apache.commons.math3.transform.DftNormalization;
+import org.apache.commons.math3.transform.FastFourierTransformer;
+import org.apache.commons.math3.transform.TransformType;
+
 import com.github.TKnudsen.ComplexDataObject.data.features.numericalData.NumericalFeature;
 import com.github.TKnudsen.ComplexDataObject.data.features.numericalData.NumericalFeatureVector;
 import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTools;
 import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.DataTransformationCategory;
-import com.github.TKnudsen.ComplexDataObject.model.tools.DataConversion;
+import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.ComplexDataObject.model.transformations.descriptors.IDescriptor;
 import com.github.TKnudsen.ComplexDataObject.model.transformations.descriptors.numericalFeatures.INumericFeatureVectorDescriptor;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
@@ -17,27 +22,13 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
  * <p>
- * Title: FourierTransformDescriptor
+ * Describes equidistant real-valued time series using unitary discrete Fourier coefficients.
+ * Retains a frequency prefix and can reconstruct the last successfully transformed signal,
+ * restoring omitted conjugate frequencies. Feature flags affect output features only.
  * </p>
- * 
- * <p>
- * Description: Time Series Descriptor based on the Fast Fourier Transform
- * (FFT). As far as I know, the FFT was first applied on time series in the
- * following publication:
- * 
- * Authors: Rakesh Agrawal, Christos Faloutsos, Arun N. Swami
- * 
- * Published in: Proceedings of the 4th International Conference on Foundations
- * of Data Organization and Algorithms Pages 69-84 * October 13 - 15, 1993
- * 
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
- * @author Juergen Bernard
- * @version 1.04
+ *
+ * @version 1.05
+ * @since 2017
  */
 public class FourierTransformDescriptor implements INumericFeatureVectorDescriptor<ITimeSeriesUnivariate> {
 
@@ -48,12 +39,10 @@ public class FourierTransformDescriptor implements INumericFeatureVectorDescript
 
 	private boolean useImaginaryFeatures = true;
 
-	// model
-	/**
-	 * the array of FFT coefficients. can be used to calculate the inverted
-	 * function.
-	 */
+	/** Retained real and imaginary coefficients of the last successful transform. */
 	Double[][] complex;
+
+	private int sampleCount;
 
 	@SuppressWarnings("unused")
 	private FourierTransformDescriptor() {
@@ -72,67 +61,97 @@ public class FourierTransformDescriptor implements INumericFeatureVectorDescript
 		List<Integer> integers = ParameterSupportTools.getAlternativeIntegers(coefficientCount, count);
 
 		List<IDescriptor<ITimeSeriesUnivariate, NumericalFeatureVector>> descriptors = new ArrayList<>();
-		for (Integer i : integers)
-			descriptors.add(new FourierTransformDescriptor(i));
+		for (Integer i : integers) {
+			if (i < 2)
+				continue;
+			FourierTransformDescriptor descriptor = new FourierTransformDescriptor(i);
+			descriptor.setUseRealFeatures(useRealFeatures);
+			descriptor.setUseImaginaryFeatures(useImaginaryFeatures);
+			descriptors.add(descriptor);
+		}
 
 		return descriptors;
 	}
 
+	/**
+	 * Computes a prefix of the unitary DFT without padding or changing the input.
+	 *
+	 * @param timeSeries equidistant signal, or null
+	 * @return one feature vector, or null for null input
+	 * @throws IllegalArgumentException if fewer than two samples exist, coefficients exceed samples,
+	 *         timestamps are irregular, or any observation is missing or non-finite
+	 */
 	@Override
 	public List<NumericalFeatureVector> transform(ITimeSeriesUnivariate timeSeries) {
 		if (timeSeries == null)
 			return null;
 
-		// check equidistancy
+		List<Double> values = timeSeries.getValues();
+		int size = values.size();
+		if (size < 2 || coefficientCount > size)
+			throw new IllegalArgumentException(getName() + " requires at least as many samples as coefficients.");
 		if (!TimeSeriesTools.isEquidistant(timeSeries))
 			throw new IllegalArgumentException(getName() + " requires an equidistant time series.");
-
-		// convert value domain
-		List<Double> values = timeSeries.getValues();
-		double[] array = DataConversion.toPrimitives(values);
-
-		// apply Fourier Transform
-		complex = calculateFFT(array);
-
-		List<NumericalFeature> features = new ArrayList<>();
-		for (int i = 0; i < Math.min(coefficientCount, complex.length); i++) {
-			if (useRealFeatures)
-				features.add(new NumericalFeature("FT coefficient " + (i + 1) + " (real)", complex[i][0]));
-			if (useImaginaryFeatures)
-				features.add(new NumericalFeature("FT coefficient " + (i + 1) + " (imaginary)", complex[i][1]));
+		long interval;
+		try {
+			interval = Math.subtractExact(timeSeries.getTimestamp(1), timeSeries.getTimestamp(0));
+		} catch (ArithmeticException e) {
+			throw new IllegalArgumentException("Sampling interval exceeds the timestamp range.", e);
 		}
+		if (interval <= 0)
+			throw new IllegalArgumentException("Sampling interval must be positive.");
 
+		Complex[] signal = new Complex[size];
+		Double missing = timeSeries.getMissingValueIndicator();
+		for (int i = 0; i < size; i++) {
+			Double value = values.get(i);
+			if (value == null || !Double.isFinite(value)
+					|| (missing != null && MathFunctions.compareDoubles(value, missing)))
+				throw new IllegalArgumentException("Fourier observations must be finite and non-missing: sample " + i);
+			signal[i] = new Complex(value, 0);
+		}
+		Complex[] coefficients = transformComplex(signal, coefficientCount, TransformType.FORWARD);
+		Double[][] retained = new Double[coefficientCount][2];
+		List<NumericalFeature> features = new ArrayList<>();
+		for (int i = 0; i < coefficientCount; i++) {
+			retained[i][0] = coefficients[i].getReal();
+			retained[i][1] = coefficients[i].getImaginary();
+			if (useRealFeatures)
+				features.add(new NumericalFeature("FT coefficient " + (i + 1) + " (real)", retained[i][0]));
+			if (useImaginaryFeatures)
+				features.add(new NumericalFeature("FT coefficient " + (i + 1) + " (imaginary)", retained[i][1]));
+		}
 		NumericalFeatureVector fv = new NumericalFeatureVector(features);
-
+		fv.add("FourierConvention", "UNITARY_DFT_V1");
+		fv.add("SampleCount", size);
+		fv.add("SamplingInterval", interval);
+		complex = retained;
+		sampleCount = size;
 		return Arrays.asList(fv);
 	}
 
-	/**
-	 * calculates the Fourier Coefficients from a given signal. Per design, it is
-	 * assumed that the signal is equi-distant.
-	 * 
-	 * @param signal signal
-	 * @return matrix
-	 */
-	private Double[][] calculateFFT(double[] signal) {
-		if (signal == null)
-			return null;
+	/** Uses the existing FFT for power-of-two lengths and a direct DFT otherwise. */
+	private static Complex[] transformComplex(Complex[] signal, int outputCount, TransformType direction) {
+		int size = signal.length;
+		if ((size & (size - 1)) == 0)
+			return new FastFourierTransformer(DftNormalization.UNITARY).transform(signal, direction);
 
-		// TODO needs validation
-		complex = new Double[coefficientCount][2];
-		for (int s = 0; s < Math.min(coefficientCount, signal.length); s++) {
+		Complex[] result = new Complex[outputCount];
+		double sign = direction == TransformType.FORWARD ? -1 : 1;
+		double normalization = Math.sqrt(size);
+		for (int k = 0; k < outputCount; k++) {
 			double real = 0;
 			double imaginary = 0;
-			for (int i = 0; i < signal.length; i++) {
-				double e = -2 * Math.PI * s * i / (signal.length - 1);
-				real += signal[i] * Math.cos(e);
-				imaginary += signal[i] * Math.sin(e);
+			for (int i = 0; i < size; i++) {
+				double angle = sign * 2 * Math.PI * k * i / size;
+				double cosine = Math.cos(angle);
+				double sine = Math.sin(angle);
+				real += signal[i].getReal() * cosine - signal[i].getImaginary() * sine;
+				imaginary += signal[i].getReal() * sine + signal[i].getImaginary() * cosine;
 			}
-
-			complex[s] = new Double[] { real / Math.sqrt(signal.length - 1), imaginary / Math.sqrt(signal.length - 1) };
+			result[k] = new Complex(real / normalization, imaginary / normalization);
 		}
-
-		return complex;
+		return result;
 	}
 
 	@Override
@@ -149,37 +168,45 @@ public class FourierTransformDescriptor implements INumericFeatureVectorDescript
 	}
 
 	/**
-	 * Inverts the descriptor operation. synthesizes a TimeSeries from the FFT
-	 * coefficients. Uses only the imaginary parts.
-	 * 
-	 * @param quantization quantization
-	 * @param size         size
-	 * @return time series
+	 * Reconstructs the last successfully transformed signal using both cached components,
+	 * independently of the feature flags. Missing conjugate frequencies are restored once;
+	 * unretained frequency pairs remain zero. DC and Nyquist are not doubled.
+	 *
+	 * @param quantization positive spacing of output timestamps, starting at zero
+	 * @param size original sample count; different-length resynthesis is not supported
+	 * @return reconstructed series, or null if no signal has been transformed
+	 * @throws IllegalArgumentException if size differs, spacing is non-positive, or timestamps overflow
 	 */
 	public ITimeSeriesUnivariate invertFT(long quantization, int size) {
 		if (complex == null)
 			return null;
-
-		double[] synthesizedSeries = new double[size];
-		for (int i = 0; i < size; i++) {
-			for (int f = 0; f < Math.min(coefficientCount, complex.length); f++) {
-				double exponent = 2 * Math.PI * f * i / (size - 1.0);
-				synthesizedSeries[i] += complex[f][0] * Math.cos(exponent);
-				synthesizedSeries[i] -= complex[f][1] * Math.sin(exponent);
-			}
-			synthesizedSeries[i] = synthesizedSeries[i] / Math.sqrt((double) (size - 1.0));
+		if (size != sampleCount)
+			throw new IllegalArgumentException("Inverse Fourier transform requires the original sample count.");
+		if (quantization <= 0)
+			throw new IllegalArgumentException("Inverse Fourier timestamp spacing must be positive.");
+		try {
+			Math.multiplyExact((long) size - 1, quantization);
+		} catch (ArithmeticException e) {
+			throw new IllegalArgumentException("Inverse Fourier timestamps exceed the timestamp range.", e);
 		}
 
+		Complex[] spectrum = new Complex[size];
+		Arrays.fill(spectrum, Complex.ZERO);
+		for (int k = 0; k < complex.length; k++)
+			spectrum[k] = new Complex(complex[k][0], complex[k][1]);
+		for (int k = 1; k < complex.length; k++) {
+			int mirror = size - k;
+			if (mirror >= complex.length)
+				spectrum[mirror] = spectrum[k].conjugate();
+		}
+		Complex[] reconstructed = transformComplex(spectrum, size, TransformType.INVERSE);
 		List<Long> timeStamps = new ArrayList<>();
 		List<Double> invertedValues = new ArrayList<>();
-		for (int i = 0; i < synthesizedSeries.length; i++) {
+		for (int i = 0; i < size; i++) {
 			timeStamps.add(i * quantization);
-			invertedValues.add(synthesizedSeries[i]);
+			invertedValues.add(reconstructed[i].getReal());
 		}
-
-		ITimeSeriesUnivariate invertedFFT = new TimeSeriesUnivariate(timeStamps, invertedValues);
-
-		return invertedFFT;
+		return new TimeSeriesUnivariate(timeStamps, invertedValues);
 	}
 
 	@Override
@@ -194,7 +221,7 @@ public class FourierTransformDescriptor implements INumericFeatureVectorDescript
 
 	@Override
 	public String getDescription() {
-		return "Flanagan's Fast Fourier Transform applied on Time Series Data";
+		return "Unitary discrete Fourier coefficients of equidistant time series";
 	}
 
 	public int getCoefficientCount() {
@@ -202,6 +229,8 @@ public class FourierTransformDescriptor implements INumericFeatureVectorDescript
 	}
 
 	public void setCoefficientCount(int coefficientCount) {
+		if (coefficientCount < 2)
+			throw new IllegalArgumentException("FourierTransformDescriptor: coefficient needs to be at least 2");
 		this.coefficientCount = coefficientCount;
 	}
 
