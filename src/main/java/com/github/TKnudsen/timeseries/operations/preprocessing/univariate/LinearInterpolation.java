@@ -10,6 +10,7 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTo
 import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.DataProcessingCategory;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
+import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 
 /**
  * <p>
@@ -47,6 +48,7 @@ public class LinearInterpolation extends TimeSeriesProcessor<ITimeSeriesUnivaria
 	}
 
 	public LinearInterpolation(TimeDuration timeDuration) {
+		TimeDurationTools.requirePositiveDuration(timeDuration);
 		this.timeDuration = timeDuration;
 	}
 
@@ -80,6 +82,7 @@ public class LinearInterpolation extends TimeSeriesProcessor<ITimeSeriesUnivaria
 	}
 
 	private void process(ITimeSeriesUnivariate timeSeries) {
+		TimeDurationTools.requirePositiveDuration(timeDuration);
 		if (timeSeries == null || timeSeries.size() == 0)
 			return;
 
@@ -113,6 +116,7 @@ public class LinearInterpolation extends TimeSeriesProcessor<ITimeSeriesUnivaria
 	}
 
 	public void setTimeDuration(TimeDuration timeDuration) {
+		TimeDurationTools.requirePositiveDuration(timeDuration);
 		this.timeDuration = timeDuration;
 	}
 }

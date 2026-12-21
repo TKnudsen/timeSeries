@@ -9,6 +9,7 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTo
 import com.github.TKnudsen.ComplexDataObject.model.processors.complexDataObject.DataProcessingCategory;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
+import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
@@ -36,22 +37,21 @@ public class TemporalQuantization extends TimeSeriesProcessor<ITimeSeriesUnivari
 	}
 
 	public TemporalQuantization(TimeDuration quantization) {
-		if (quantization == null || quantization.getDuration() == 0)
-			throw new IllegalArgumentException("TemporalQuantization: illegal quantization definition.");
+		TimeDurationTools.requirePositiveDuration(quantization);
 
 		this.quantization = quantization;
 		this.maximumAllowedGap = null;
 	}
 
 	public TemporalQuantization(TimeDuration quantization, TimeDuration maximumAllowedGap) {
-		if (quantization == null || quantization.getDuration() == 0)
-			throw new IllegalArgumentException("TemporalQuantization: illegal quantization definition.");
+		TimeDurationTools.requirePositiveDuration(quantization);
 
 		this.quantization = quantization;
 		this.maximumAllowedGap = maximumAllowedGap;
 	}
 
 	protected void process(ITimeSeriesUnivariate timeSeries) {
+		TimeDurationTools.requirePositiveDuration(quantization);
 		if (timeSeries == null)
 			return;
 
@@ -162,6 +162,7 @@ public class TemporalQuantization extends TimeSeriesProcessor<ITimeSeriesUnivari
 	}
 
 	public void setQuantization(TimeDuration quantization) {
+		TimeDurationTools.requirePositiveDuration(quantization);
 		this.quantization = quantization;
 	}
 
