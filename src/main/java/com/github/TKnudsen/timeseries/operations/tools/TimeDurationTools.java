@@ -32,6 +32,19 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 public class TimeDurationTools {
 
 	/**
+	 * Returns a positive temporal step in milliseconds.
+	 *
+	 * @param duration active duration to validate
+	 * @return positive duration in milliseconds
+	 * @throws IllegalArgumentException if the duration is null, has no unit or is non-positive
+	 */
+	public static long requirePositiveDuration(TimeDuration duration) {
+		if (duration == null || duration.getType() == null || duration.getDuration() <= 0)
+			throw new IllegalArgumentException("Temporal step must have a positive duration");
+		return duration.getDuration();
+	}
+
+	/**
 	 * Calculates the flat date before the start time according to the given time
 	 * series interval. example: 00:00:00 @ hourly means 01:00:00
 	 * 

@@ -1,7 +1,6 @@
 package com.github.TKnudsen.timeseries.operations.transformations.descriptors.univariate;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import com.github.TKnudsen.ComplexDataObject.data.features.numericalData.NumericalFeature;
@@ -14,7 +13,7 @@ import com.github.TKnudsen.ComplexDataObject.model.transformations.descriptors.I
 import com.github.TKnudsen.ComplexDataObject.model.transformations.descriptors.numericalFeatures.INumericFeatureVectorDescriptor;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
-import com.github.TKnudsen.timeseries.operations.preprocessing.univariate.TemporalQuantization;
+import com.github.TKnudsen.timeseries.operations.tools.TimeDurationTools;
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 import com.github.TKnudsen.timeseries.operations.transformations.descriptors.ITimeSeriesDescriptorInverseFunction;
 
@@ -56,6 +55,7 @@ public class PiecewiseAggregateApproximationDescriptor
 	}
 
 	public PiecewiseAggregateApproximationDescriptor(TimeDuration quantization) {
+		TimeDurationTools.requirePositiveDuration(quantization);
 		this.quantization = quantization;
 	}
 
@@ -63,44 +63,20 @@ public class PiecewiseAggregateApproximationDescriptor
 	public List<NumericalFeatureVector> transform(ITimeSeriesUnivariate input) {
 		List<NumericalFeatureVector> featureVectors = new ArrayList<>();
 
-		// create a time series with targeted time stamps
-		// according to the quantization
-		ITimeSeriesUnivariate clone = TimeSeriesTools.cloneTimeSeries(input);
-		TemporalQuantization temporalQuantization = new TemporalQuantization(quantization);
-		temporalQuantization.process(Arrays.asList(clone));
-
-		// feed the additional information into the original time series
-		ITimeSeriesUnivariate workingCopy = TimeSeriesTools.cloneTimeSeries(input);
-		for (int i = 0; i < clone.size(); i++)
-			workingCopy.insert(clone.getTimestamp(i), clone.getValue(i));
-
+		long interval = TimeDurationTools.requirePositiveDuration(quantization);
 		List<NumericalFeature> features = new ArrayList<>();
-
-		// create aggregate of the value domain for every quantization interval
-		Long quantizationStart = workingCopy.getFirstTimestamp();
-		Long quantizationEnd = quantizationStart + quantization.getDuration();
-		int currentIndex = 0;
+		long start = input.getFirstTimestamp();
+		long last = input.getLastTimestamp();
 		int index = 1;
-		while (quantizationEnd <= workingCopy.getLastTimestamp()) {
-			Long currentTimeStamp = workingCopy.getTimestamp(currentIndex);
-			double v = 0;
-			double w = 0;
-			while (currentTimeStamp <= quantizationEnd) {
-				// create aggregate.
-				// The weight of a value depends on the distance
-				// to neighbors in the temporal domain
-				double vCurrent = workingCopy.getValue(currentIndex);
-				Long duration = getTemporalValidity(workingCopy, currentIndex, quantizationStart, quantizationEnd);
-				v += vCurrent * duration;
-				w += duration;
-
-				currentIndex++;
-				currentTimeStamp = workingCopy.getTimestamp(currentIndex);
-			}
-
-			features.add(new NumericalFeature("Aggregate " + index++, v / w));
-			quantizationStart = quantizationEnd;
-			quantizationEnd = quantizationStart + quantization.getDuration();
+		while (start < last) {
+			if (start > Long.MAX_VALUE - interval)
+				break;
+			long end = start + interval;
+			if (end > last)
+				break;
+			features.add(new NumericalFeature("Aggregate " + index++,
+					TimeSeriesTools.getValueFromInterval(input, start, end)));
+			start = end;
 		}
 
 		NumericalFeatureVector featureVector = new NumericalFeatureVector(features);
@@ -111,20 +87,6 @@ public class PiecewiseAggregateApproximationDescriptor
 
 		featureVectors.add(featureVector);
 		return featureVectors;
-	}
-
-	private Long getTemporalValidity(ITimeSeriesUnivariate timeSeries, int currentIndex, Long quantizationStart,
-			Long quantizationEnd) {
-		Long duration = 0L;
-		Long t = timeSeries.getTimestamp(currentIndex);
-
-		if (currentIndex > 0)
-			duration += (long) ((t - Math.max(timeSeries.getTimestamp(currentIndex - 1), quantizationStart)) * 0.5);
-
-		if (currentIndex < timeSeries.size() - 1)
-			duration += (long) ((Math.min(timeSeries.getTimestamp(currentIndex + 1), quantizationEnd) - t) * 0.5);
-
-		return duration;
 	}
 
 	@Override
@@ -153,6 +115,7 @@ public class PiecewiseAggregateApproximationDescriptor
 	}
 
 	public void setQuantization(TimeDuration quantization) {
+		TimeDurationTools.requirePositiveDuration(quantization);
 		this.quantization = quantization;
 	}
 
