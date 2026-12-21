@@ -51,7 +51,6 @@ public class MissingValueReplacer extends TimeSeriesProcessor<ITimeSeriesUnivari
 			Double value = data.getValue(i);
 			if (value == null || MathFunctions.compareDoubles(missingValueIndicator, value)) {
 				data.replaceValue(i, defaultValue);
-				i--;
 			}
 		}
 	}
