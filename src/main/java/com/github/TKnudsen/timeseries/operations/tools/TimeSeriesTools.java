@@ -635,6 +635,73 @@ public final class TimeSeriesTools {
 	}
 
 	/**
+	 * Time-sensitive moving-average value at a single query point, computed from only
+	 * the samples within one kernel interval of it -- the single-point counterpart of
+	 * {@link #calculateMovingAverageTimeSensitive(ITimeSeries, long, boolean)}.
+	 *
+	 * <p>
+	 * It uses the identical {@link LinearLongWeightingKernel} weighting and window as
+	 * the full smoothing, so for a query that lands on an original sample the result
+	 * equals that sample's smoothed value -- but it touches only a window's worth of
+	 * points instead of smoothing (and allocating a copy of) the entire series. A
+	 * query that is not an exact sample uses the preceding original sample within the
+	 * series range (and a query outside the range uses the nearest endpoint), i.e.
+	 * it returns a near-exact rather than interpolated value -- intended for callers
+	 * that read a handful of points from an otherwise unused smoothing (e.g. momentum
+	 * sampled a few months apart), not for producing a whole smoothed series.
+	 * </p>
+	 *
+	 * @param timeSeries          the raw series to smooth at one point; must not be null
+	 * @param window              kernel interval in milliseconds (as the full smoothing)
+	 * @param considerFutureValues whether to include samples after the reference point
+	 * @param queryTimestamp      the time to sample at (using the preceding sample within the series)
+	 * @return the smoothed value at the selected sample, or {@link Double#NaN} if the
+	 *         series is empty or the window holds no usable value
+	 */
+	public static double movingAverageTimeSensitiveAt(ITimeSeries<Double> timeSeries, long window,
+			boolean considerFutureValues, long queryTimestamp) {
+		Objects.requireNonNull(timeSeries, "timeSeries must not be null");
+		if (timeSeries.isEmpty())
+			return Double.NaN;
+
+		Double missingValueIndicator = timeSeries.getMissingValueIndicator();
+		LinearLongWeightingKernel kernel = new LinearLongWeightingKernel(window);
+		long firstTimestamp = timeSeries.getFirstTimestamp();
+		long lastTimestamp = timeSeries.getLastTimestamp();
+
+		// Use the preceding sample within the range: full smoothing only produces values at
+		// original timestamps, so this reproduces smoothed[referenceIndex] for that sample.
+		long clampedQuery = Math.max(firstTimestamp, Math.min(queryTimestamp, lastTimestamp));
+		int referenceIndex = timeSeries.findByDate(clampedQuery, false);
+		long referenceTimestamp = timeSeries.getTimestamp(referenceIndex);
+		kernel.setReference(referenceTimestamp);
+
+		long windowStart = Math.max(referenceTimestamp - kernel.getInterval(), firstTimestamp);
+		long windowEnd = Math.min(referenceTimestamp + kernel.getInterval(), lastTimestamp);
+
+		int firstIndex = Math.max(timeSeries.findByDate(windowStart, false), 0);
+		int lastIndex = Math.min(timeSeries.findByDate(windowEnd, false), timeSeries.size() - 1);
+
+		int effectiveLastIndex = considerFutureValues ? lastIndex : Math.min(lastIndex, referenceIndex);
+
+		double weightedSum = 0.0;
+		double weightSum = 0.0;
+
+		for (int k = firstIndex; k <= effectiveLastIndex; k++) {
+			Double v = timeSeries.getValue(k);
+			if (v == null || Double.isNaN(v))
+				continue;
+			if (missingValueIndicator != null && MathFunctions.compareDoubles(v, missingValueIndicator))
+				continue;
+			double w = kernel.getWeight(timeSeries.getTimestamp(k));
+			weightedSum += v * w;
+			weightSum += w;
+		}
+
+		return weightSum > 0 ? weightedSum / weightSum : Double.NaN;
+	}
+
+	/**
 	 * Converts a {@link List} of {@link Double} values to a {@code double[]}
 	 * primitive array.
 	 *

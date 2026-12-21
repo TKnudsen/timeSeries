@@ -124,6 +124,53 @@ public class TemporalProcessingContractTest {
 	}
 
 	@Test
+	public void singlePointSmoothingMatchesFullSmoothingAndUsesPrecedingSamples() {
+		var timestamps = List.of(0L, 5L, 20L);
+		var values = List.of(1d, 3d, 9d);
+		for (boolean future : new boolean[] { false, true }) {
+			var raw = series(timestamps, values);
+			var full = series(timestamps, values);
+			TimeSeriesTools.calculateMovingAverageTimeSensitive(full, 11L, future);
+			for (long query : new long[] { -10, 0, 4, 5, 19, 20, 30 }) {
+				int index = query < 5 ? 0 : query < 20 ? 1 : 2;
+				assertEquals(full.getValue(index),
+						TimeSeriesTools.movingAverageTimeSensitiveAt(raw, 11L, future, query), 1e-12);
+			}
+			assertEquals(values, raw.getValues());
+		}
+	}
+
+	@Test
+	public void singlePointSmoothingSkipsMissingValuesAndReturnsUnknownWithoutUsableSamples() {
+		var timestamps = List.of(0L, 5L, 20L);
+		for (Double missing : Arrays.asList(null, Double.NaN, -999d)) {
+			var values = Arrays.asList(1d, missing, 9d);
+			var raw = new TimeSeriesUnivariate(new ArrayList<>(timestamps), new ArrayList<>(values), -999d);
+			for (boolean future : new boolean[] { false, true }) {
+				assertEquals(1, TimeSeriesTools.movingAverageTimeSensitiveAt(raw, 11L, future, 5L), 1e-12);
+				assertEquals(9, TimeSeriesTools.movingAverageTimeSensitiveAt(raw, 11L, future, 20L), 1e-12);
+			}
+			assertEquals(values, raw.getValues());
+		}
+		var missing = new TimeSeriesUnivariate(new ArrayList<>(timestamps),
+				new ArrayList<>(Arrays.asList(null, Double.NaN, -999d)), -999d);
+		for (boolean future : new boolean[] { false, true })
+			assertTrue(Double.isNaN(TimeSeriesTools.movingAverageTimeSensitiveAt(missing, 100L, future, 5L)));
+	}
+
+	@Test
+	public void singlePointSmoothingHandlesEmptyInputAndRejectsInvalidArguments() {
+		assertTrue(Double.isNaN(TimeSeriesTools.movingAverageTimeSensitiveAt(
+				series(List.of(), List.of()), 11L, false, 0L)));
+		assertThrows(NullPointerException.class,
+				() -> TimeSeriesTools.movingAverageTimeSensitiveAt(null, 11L, false, 0L));
+		var raw = series(List.of(0L), List.of(1d));
+		for (long invalid : new long[] { 0, -1 })
+			assertThrows(IllegalArgumentException.class,
+					() -> TimeSeriesTools.movingAverageTimeSensitiveAt(raw, invalid, false, 0L));
+	}
+
+	@Test
 	public void gapInterpolationAndQuantizationPreserveAnAnalyticalRamp() {
 		var interpolated = series(List.of(0L, 7L, 20L), List.of(1d, 15d, 41d));
 		new LinearInterpolation(new TimeDuration(TimeQuantization.MILLISECONDS, 5)).process(List.of(interpolated));
