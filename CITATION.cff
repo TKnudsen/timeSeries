@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: >-
+  If you use timeSeries, please cite this software using the metadata below.
+type: software
+title: "timeSeries: A Java Library for Time Series Data and Processing"
+version: "0.1.0"
+authors:
+  - family-names: "Bernard"
+    given-names: "Juergen"
+  - family-names: "Ritter"
+    given-names: "Christian"
+  - family-names: "Bors"
+    given-names: "Christian"
+  - family-names: "Sessler"
+    given-names: "David"
+  - family-names: "Reinemuth"
+    given-names: "Heiko"
+  - family-names: "Blaga"
+    given-names: "Cristian"
+abstract: >-
+  timeSeries is a Java library of data structures and algorithms for time series
+  data. It provides univariate and multivariate time series types and a broad set
+  of operations: preprocessing, transformations and descriptors, distance
+  measures, segmentation, prediction, degree-of-interest scoring, and JSON/WEKA
+  I/O. The library builds on ComplexDataObject.
+license: Apache-2.0
+repository-code: "https://github.com/TKnudsen/timeSeries"
+url: "https://github.com/TKnudsen/timeSeries"
+keywords:
+  - Java
+  - time series
+  - temporal data
+  - preprocessing
+  - feature extraction
+  - data mining
+  - research software
