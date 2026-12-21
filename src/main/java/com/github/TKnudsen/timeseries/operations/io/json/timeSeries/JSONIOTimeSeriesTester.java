@@ -1,6 +1,8 @@
 package com.github.TKnudsen.timeseries.operations.io.json.timeSeries;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Date;
 
 import com.github.TKnudsen.ComplexDataObject.data.time.TimeDuration;
@@ -14,78 +16,76 @@ import com.github.TKnudsen.timeseries.data.multivariate.TimeSeriesMultivariateLa
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: JSONIOTester
- * </p>
- * 
- * <p>
- * Description: tests JSON output-inout.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
- * @author Juergen Bernard
- * @version 1.0
+ * Manual demonstration of the time-series JSON writers and loaders. Generates a
+ * synthetic univariate and a labeled multivariate time series, writes each to a
+ * string and to a temporary file, reads them back, and prints the results so the
+ * round trip can be inspected by eye.
+ *
+ * Temporary files are created in the system temp directory and removed on exit,
+ * so running this does not leave artifacts behind.
+ *
+ * @version 1.01
+ * @since 2017
  */
 public class JSONIOTimeSeriesTester {
 
 	public static void main(String[] args) throws IOException {
 
-		// create dummy time series
 		Date startDate = DateTools.createDate(2016, 4, 3, 2, 1, 0, 0);
 		Date endDate = DateTools.createDate(2016, 4, 3, 3, 1, 0, 0);
 		TimeDuration quantization = new TimeDuration(TimeQuantization.MINUTES, 10);
-		ITimeSeriesUnivariate timeSeries = TimeSeriesGenerator.generateSyntheticTimeSeriesUnivariate(startDate.getTime(), endDate.getTime(), quantization, true);
+
+		// univariate: generate, write (string + file), read back
+		ITimeSeriesUnivariate timeSeries = TimeSeriesGenerator.generateSyntheticTimeSeriesUnivariate(
+				startDate.getTime(), endDate.getTime(), quantization, true);
 		System.out.println(timeSeries);
 
-		// write
-		String file = "ts.json";
-		String create = JSONTimeSeriesWriter.writeToString(timeSeries);
-		JSONTimeSeriesWriter.writeToFile(timeSeries, file);
-		System.out.println(create);
+		Path univariateFile = createTempJsonFile("timeseries-univariate-");
+		String univariateJson = JSONTimeSeriesWriter.writeToString(timeSeries);
+		JSONTimeSeriesWriter.writeToFile(timeSeries, univariateFile.toString());
+		System.out.println(univariateJson);
 
-		// load
-		ITimeSeriesUnivariate loadConfigsFromString = JSONTimeSeriesLoader.loadFromString(create);
-		System.out.println(loadConfigsFromString);
-		ITimeSeriesUnivariate loadConfigsFromFile = JSONTimeSeriesLoader.loadConfigsFromFile(file);
-		System.out.println(loadConfigsFromFile);
+		System.out.println(JSONTimeSeriesLoader.loadFromString(univariateJson));
+		System.out.println(JSONTimeSeriesLoader.loadFromFile(univariateFile.toString()));
 
-		Date startDateMV = DateTools.createDate(2016, 4, 3, 2, 1, 0, 0);
-		Date endDateMV = DateTools.createDate(2016, 4, 3, 3, 1, 0, 0);
-		TimeDuration quantizationMV = new TimeDuration(TimeQuantization.MINUTES, 10);
-		ITimeSeries timeSeriesMV = TimeSeriesGenerator.generateSyntheticTimeSeriesMultivariate(startDateMV.getTime(), endDateMV.getTime(), 10, quantizationMV, true);
-		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations TSML = new TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations((ITimeSeriesMultivariate) timeSeriesMV);
+		// multivariate (labeled with an event and an interval): generate, write, read back
+		ITimeSeries timeSeriesMV = TimeSeriesGenerator.generateSyntheticTimeSeriesMultivariate(
+				startDate.getTime(), endDate.getTime(), 10, quantization, true);
+		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations labeledMV = //
+				new TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations((ITimeSeriesMultivariate) timeSeriesMV);
+		labeledMV.addEventLabel(0, "TestEvent");
+		labeledMV.addTimeIntervalLabel(new TimeInterval(0, 5), "TestTimeInterval");
 
-		TSML.addEventLabel(0, "TestEvent");
-		TSML.addTimeIntervalLabel(new TimeInterval(0, 5), "TestTimeInterval");
+		System.out.println(labeledMV);
+		System.out.println(labeledMV.getAttributeName(0));
+		System.out.println(labeledMV.getEventLabels());
+		System.out.println(labeledMV.getIntervalLabels());
 
-		System.out.println(TSML);
+		Path multivariateFile = createTempJsonFile("timeseries-multivariate-");
+		String multivariateJson = JSONTimeSeriesWriter.writeToString(labeledMV);
+		JSONTimeSeriesWriter.writeToFile(labeledMV, multivariateFile.toString());
+		System.out.println(multivariateJson);
 
-		System.out.println(TSML.getAttributeName(0));
-		System.out.println(TSML.getEventLabels());
-		System.out.println(TSML.getIntervalLabels());
+		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations fromString = //
+				JSONTimeSeriesLoader.loadTSMVLabeledFromString(multivariateJson);
+		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations fromFile = //
+				JSONTimeSeriesLoader.loadTSMVLabeledFromFile(multivariateFile.toString());
 
-		// write
-		String fileMV = "ts.json";
-		String createMV = JSONTimeSeriesWriter.writeToString(TSML);
-		JSONTimeSeriesWriter.writeToFile(TSML, fileMV);
-		System.out.println(createMV);
+		printMultivariateSummary(fromString);
+		printMultivariateSummary(fromFile);
+	}
 
-		// load
-		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations loadConfigsFromStringMV = JSONTimeSeriesLoader.loadTSMVLabeledFromString(createMV);
-		System.out.println(loadConfigsFromStringMV);
-		TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations loadConfigsFromFileMV = JSONTimeSeriesLoader.loadTSMVLabeledFromFile(fileMV);
-		System.out.println(loadConfigsFromFileMV);
+	private static Path createTempJsonFile(String prefix) throws IOException {
+		Path file = Files.createTempFile(prefix, ".json");
+		file.toFile().deleteOnExit();
+		return file;
+	}
 
-		System.out.println(loadConfigsFromStringMV.getAttributeName(0));
-		System.out.println(loadConfigsFromStringMV.getEventLabels());
-		System.out.println(loadConfigsFromStringMV.getIntervalLabels());
-
-		System.out.println(loadConfigsFromFileMV.getAttributeName(0));
-		System.out.println(loadConfigsFromFileMV.getEventLabels());
-		System.out.println(loadConfigsFromFileMV.getIntervalLabels());
-
+	private static void printMultivariateSummary(
+			TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations timeSeries) {
+		System.out.println(timeSeries);
+		System.out.println(timeSeries.getAttributeName(0));
+		System.out.println(timeSeries.getEventLabels());
+		System.out.println(timeSeries.getIntervalLabels());
 	}
 }
