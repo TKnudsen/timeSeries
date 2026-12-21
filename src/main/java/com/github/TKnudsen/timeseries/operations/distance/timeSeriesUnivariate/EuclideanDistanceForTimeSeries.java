@@ -6,21 +6,11 @@ import com.github.TKnudsen.ComplexDataObject.model.distanceMeasure.IDistanceMeas
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: EuclideanDistanceForTimeSeries
- * </p>
- * 
- * <p>
- * Description: calculates the Euclidean distance between two time series
- * (univariate)
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * calculates the Euclidean distance between two time series (univariate)
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class EuclideanDistanceForTimeSeries implements IDistanceMeasure<ITimeSeriesUnivariate> {
 

@@ -12,20 +12,11 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: SyntheticTimeSeriesGenerator
- * </p>
- * 
- * <p>
- * Description: Generates synthetic time series, e.g., for testing.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016
- * </p>
- * 
+ * Generates synthetic time series, e.g., for testing.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2016
  */
 public class TimeSeriesGenerator {
 	public static ITimeSeriesUnivariate generateSyntheticTimeSeriesUnivariate(long startDate, long endDate,

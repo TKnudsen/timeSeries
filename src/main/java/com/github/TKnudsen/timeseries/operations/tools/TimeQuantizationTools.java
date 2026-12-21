@@ -11,19 +11,8 @@ import com.github.TKnudsen.ComplexDataObject.data.time.TimeQuantization;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: TimeQuantizationTools
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2012-2016
- * </p>
- * 
  * @author Juergen Bernard
+ * @since 2012
  */
 public class TimeQuantizationTools {
 	public static long quantizationTypeToLong(TimeQuantization quantizationType) {

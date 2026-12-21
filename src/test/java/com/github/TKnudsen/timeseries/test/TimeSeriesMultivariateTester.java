@@ -9,20 +9,9 @@ import com.github.TKnudsen.timeseries.data.dataGeneration.TimeSeriesGenerator;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariateTester
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2016
  */
 public class TimeSeriesMultivariateTester {
 

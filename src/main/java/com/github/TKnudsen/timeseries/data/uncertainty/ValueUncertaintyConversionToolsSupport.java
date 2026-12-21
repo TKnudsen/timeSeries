@@ -16,18 +16,10 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.multivariate.TimeSeriesMultivariateFactory;
 
 /**
- * 
- * timeSeries <br>
- * <br>
- * 
  * Little helpers for the tools class
- * {@link ValueUncertaintyConversionTools}<br>
- * <br>
+ * {@link ValueUncertaintyConversionTools}
  *
- * Copyright: (c) 2016-2018 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
+ * @since 2016
  */
 class ValueUncertaintyConversionToolsSupport {
 

@@ -7,21 +7,11 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.TimeSeriesWithTimeValuePairs;
 
 /**
- * <p>
- * Title: UnivariateSymbolicTimeSeries
- * </p>
- * 
- * <p>
- * Description: General implementation for symbolic univariate time series
- * modeled with String.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2018
- * </p>
- * 
+ * General implementation for symbolic univariate time series modeled with String.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2015
  */
 public class UnivariateSymbolicTimeSeries extends TimeSeriesWithTimeValuePairs<String> implements ISymbolicTimeSeries {
 

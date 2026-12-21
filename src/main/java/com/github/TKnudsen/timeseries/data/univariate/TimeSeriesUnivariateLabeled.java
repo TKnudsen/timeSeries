@@ -11,21 +11,12 @@ import com.github.TKnudsen.timeseries.data.ITemporalLabeling;
 import com.github.TKnudsen.timeseries.data.primitives.TimeIntervalLabel;
 
 /**
- * <p>
- * Title: TimeSeriesUnivariateLabeled
- * </p>
- * 
- * <p>
- * Description: extends an univariate time series with label information.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * extends an univariate time series with label information.
+ *
  * @author Juergen Bernard
- * @deprecated labeling behavior too complex. needs refinement.
  * @version 1.04
+ * @since 2016
+ * @deprecated labeling behavior too complex. needs refinement.
  */
 public class TimeSeriesUnivariateLabeled extends TimeSeriesUnivariate implements ITemporalLabeling<String> {
 

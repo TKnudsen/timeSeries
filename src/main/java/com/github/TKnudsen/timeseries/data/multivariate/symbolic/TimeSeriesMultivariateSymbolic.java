@@ -8,21 +8,11 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.MathFunctions;
 import com.github.TKnudsen.timeseries.data.TimeSeriesWithTimeValuePairs;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariateSymbolic
- * </p>
- * 
- * <p>
- * Description: General implementation for symbolic multivariate time series
- * modeled with List of Strings.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2017
- * </p>
- * 
+ * General implementation for symbolic multivariate time series modeled with List of Strings.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2015
  */
 public class TimeSeriesMultivariateSymbolic extends TimeSeriesWithTimeValuePairs<List<String>> implements ITimeSeriesMultivariateSymbolic {
 

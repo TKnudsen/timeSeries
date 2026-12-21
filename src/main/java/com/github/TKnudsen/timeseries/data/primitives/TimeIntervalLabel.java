@@ -3,20 +3,11 @@ package com.github.TKnudsen.timeseries.data.primitives;
 import com.github.TKnudsen.ComplexDataObject.data.time.TimeInterval;
 
 /**
- * <p>
- * Title: TimeIntervalLabel
- * </p>
- * 
- * <p>
- * Description: stores label information for a TimeInterval
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * stores label information for a TimeInterval
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2016
  */
 public class TimeIntervalLabel<O extends Object> extends TimeInterval implements Comparable<TimeIntervalLabel<O>> {
 

@@ -1,20 +1,11 @@
 package com.github.TKnudsen.timeseries.data;
 
 /**
- * <p>
- * Title: TimeValuePair
- * </p>
- * 
- * <p>
- * Description: structure that contains a time stamp as key and a T as value
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2016
- * </p>
- * 
+ * structure that contains a time stamp as key and a T as value
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public interface ITimeValuePair<V extends Object> extends Comparable<ITimeValuePair<V>> {
 

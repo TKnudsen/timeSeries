@@ -4,20 +4,11 @@ import com.github.TKnudsen.ComplexDataObject.data.interfaces.IKeyValueProvider;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: TimeSeriesUnivariate
- * </p>
- * 
- * <p>
- * Description: Interface for numerical univariate time series.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2020
- * </p>
- * 
+ * Interface for numerical univariate time series.
+ *
  * @author Juergen Bernard
  * @version 1.06
+ * @since 2015
  */
 public interface ITimeSeriesUnivariate extends ITimeSeries<Double>, IKeyValueProvider<Object> {
 

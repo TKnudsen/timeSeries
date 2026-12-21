@@ -9,20 +9,9 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.univariate.ITimeSeriesUnivariateFeatureExtractor;
 
 /**
- * <p>
- * Title: PositionVarianceFeatureExtractor
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
  * @author Christian Ritter, Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class PositionVarianceFeatureExtractor implements ITimeSeriesUnivariateFeatureExtractor {
 

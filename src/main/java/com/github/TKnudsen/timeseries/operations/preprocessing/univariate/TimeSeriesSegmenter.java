@@ -13,18 +13,9 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: TimeSeriesSegmenter
- * </p>
- * <p>
- * Description:
- * </p>
- * <p>
- * Copyright: Copyright (c) 2012-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.05
+ * @since 2012
  */
 public class TimeSeriesSegmenter extends TimeSeriesProcessor<ITimeSeriesUnivariate> implements ISelfDescription {
 

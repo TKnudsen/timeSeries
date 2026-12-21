@@ -5,20 +5,9 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.preprocessing.univariate.normalization.MinMaxNormalization;
 
 /**
- * <p>
- * Title: JSONProcessorWriterTester
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class JSONProcessorWriterTester {
 

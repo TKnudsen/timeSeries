@@ -12,20 +12,9 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.univariate.Tempor
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: TimeQuantizationTester
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2016
  */
 public class TimeQuantizationTester {
 

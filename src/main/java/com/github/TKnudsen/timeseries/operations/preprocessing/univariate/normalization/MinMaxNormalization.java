@@ -11,21 +11,12 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: MinMaxNormalization
- * </p>
- * 
- * <p>
- * Description: Performs min-max normalization. Supports optional global min/max
- * and value cropping outside the normalization range.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2025
- * </p>
- * 
+ * Performs min-max normalization. Supports optional global min/max and value cropping outside the normalization
+ * range.
+ *
  * @author Juergen Bernard
  * @version 1.06
+ * @since 2016
  */
 public class MinMaxNormalization extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

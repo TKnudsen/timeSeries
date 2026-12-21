@@ -11,18 +11,15 @@ import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
  * <p>
  * timeSeries
  * </p>
- * 
+ *
  * <p>
  * Creates ITimeSeriesMultivariate instances for different types of compatible
  * data.
  * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2019
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2016
  */
 public class TimeSeriesMultivariateFactory {
 

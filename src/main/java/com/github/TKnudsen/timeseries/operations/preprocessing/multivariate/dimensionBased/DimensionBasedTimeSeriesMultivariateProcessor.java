@@ -9,21 +9,12 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesMultivariateTools;
 
 /**
- * <p>
- * Title: DimensionBasedTimeSeriesMultivariateProcessor
- * </p>
- * 
- * <p>
- * Description: Helper class for all MultivariateTimeSeries Processors that
- * process the dimensions of the MVTS (the TimeSeriesUnivariate) individually.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * Helper class for all MultivariateTimeSeries Processors that process the dimensions of the MVTS (the
+ * TimeSeriesUnivariate) individually.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public abstract class DimensionBasedTimeSeriesMultivariateProcessor
 		extends TimeSeriesProcessor<ITimeSeriesMultivariate> {

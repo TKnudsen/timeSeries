@@ -9,21 +9,12 @@ import com.github.TKnudsen.timeseries.data.ITimeSeriesListener;
 import com.github.TKnudsen.timeseries.data.TimeSeriesEvent;
 
 /**
- * <p>
- * Title: TimeSeriesProcessor
- * </p>
- * 
- * <p>
- * Description: provides the basic functionality for notifications of listeners
- * to change of temporal or value domain. Remaining problem: List of TS vs TS.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2018
- * </p>
- * 
+ * provides the basic functionality for notifications of listeners to change of temporal or value domain.
+ * Remaining problem: List of TS vs TS.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2018
  */
 public abstract class TimeSeriesProcessor<TS extends ITimeSeries<?>> implements ITimeSeriesPreprocessor<TS> {
 

@@ -1,21 +1,12 @@
 package com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.multivariate;
 
 /**
- * <p>
- * Title: ValueVarianceFeatureExtractor
- * </p>
- * 
- * <p>
- * Description: Extracts a feature for every multivariate time series based on
- * the variance information of individual dimensions.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017
- * </p>
- * 
+ * Extracts a feature for every multivariate time series based on the variance information of individual
+ * dimensions.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2017
  */
 public class ValueVarianceFeatureExtractor extends DimensionBasedTimeSeriesMultivariateFeatureExtractor {
 

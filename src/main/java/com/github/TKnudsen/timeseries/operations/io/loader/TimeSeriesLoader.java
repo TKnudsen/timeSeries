@@ -5,20 +5,11 @@ import java.util.function.Function;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: TimeSeriesLoader
- * </p>
- * 
- * <p>
- * Description: loads a ITimeSeries from file.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2018
- * </p>
- * 
+ * loads a ITimeSeries from file.
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2018
  */
 public interface TimeSeriesLoader<TS extends ITimeSeries<?>> extends Function<String, TS> {
 

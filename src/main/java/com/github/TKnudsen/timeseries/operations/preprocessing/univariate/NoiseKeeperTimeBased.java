@@ -13,20 +13,12 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * 
- * timeSeries
- *
- * Copyright: (c) 2016-2018 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
  * removes the signal of a time series and preserves the noise. the signal is
  * calculated with a moving average routine.
  *
- * 
  * @author Juergen Bernard
- * 
  * @version 1.01
+ * @since 2016
  */
 public class NoiseKeeperTimeBased extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

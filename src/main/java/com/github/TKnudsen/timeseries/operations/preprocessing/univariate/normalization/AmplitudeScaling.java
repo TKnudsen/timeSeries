@@ -10,26 +10,14 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 
 /**
- * <p>
- * Title: AmplitudeScaling
- * </p>
- * 
  * *
- * <p>
- * Description: Normalization routine that subtracts the time series's mean
- * value; afterwards the time series is divided by the (original) std.
- * 
- * The routine is one of the classical normalization approaches used in many of
- * Eamonn Keogh's works, including his tutorial "Introduction to Time Series
- * Mining".
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2010-2018
- * </p>
- * 
+ * Normalization routine that subtracts the time series's mean value; afterwards the time series is divided by
+ * the (original) std. The routine is one of the classical normalization approaches used in many of Eamonn
+ * Keogh's works, including his tutorial "Introduction to Time Series Mining".
+ *
  * @author Juergen Bernard
  * @version 1.07
+ * @since 2010
  */
 public class AmplitudeScaling extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

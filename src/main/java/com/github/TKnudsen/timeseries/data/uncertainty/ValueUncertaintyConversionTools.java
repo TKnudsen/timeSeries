@@ -12,21 +12,13 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.univariate.TimeSeriesUnivariate;
 
 /**
- * 
- * timeSeries <br>
- * <br>
- * 
  * Prepares the results of value uncertainty calculations for the visualization
- * of value uncertainties. <br>
- * <br>
- * 
+ * of value uncertainties.
+ *
  * In general, data structures related to value uncertainty are generalized to
  * to time series.
  *
- * Copyright: (c) 2016-2018 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries<br>
- * <br>
- * 
+ * @since 2016
  */
 public class ValueUncertaintyConversionTools {
 

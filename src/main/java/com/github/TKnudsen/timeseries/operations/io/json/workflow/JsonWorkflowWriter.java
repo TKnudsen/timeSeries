@@ -12,20 +12,9 @@ import com.github.TKnudsen.timeseries.operations.io.json.ObjectMapperFactory;
 import com.github.TKnudsen.timeseries.operations.workflow.ITimeSeriesDataMiningWorkflow;
 
 /**
- * <p>
- * Title: JsonWorkflowWriter
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class JsonWorkflowWriter {
 

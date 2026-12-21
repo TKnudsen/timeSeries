@@ -18,20 +18,11 @@ import weka.core.Instance;
 import weka.core.Instances;
 
 /**
- * <p>
- * Title: WEKATimeSeriesConverter
- * </p>
- * 
- * <p>
- * Description: Tools for the conversion of TimeSeries to Instances.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2018
- * </p>
- * 
+ * Tools for the conversion of TimeSeries to Instances.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2018
  */
 public class WEKATimeSeriesConverter {
 

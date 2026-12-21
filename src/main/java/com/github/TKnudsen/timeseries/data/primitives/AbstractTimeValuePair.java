@@ -3,20 +3,11 @@ package com.github.TKnudsen.timeseries.data.primitives;
 import com.github.TKnudsen.timeseries.data.ITimeValuePair;
 
 /**
- * <p>
- * Title: AbstractTimeValuePair
- * </p>
- * 
- * <p>
- * Description: Basic TimeValuePair functionality.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016
- * </p>
- * 
+ * Basic TimeValuePair functionality.
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2016
  */
 public class AbstractTimeValuePair<T> implements ITimeValuePair<T> {
 

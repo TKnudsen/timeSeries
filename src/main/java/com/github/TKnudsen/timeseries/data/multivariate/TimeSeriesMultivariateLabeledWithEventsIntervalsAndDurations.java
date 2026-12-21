@@ -12,21 +12,12 @@ import com.github.TKnudsen.timeseries.data.primitives.TimeIntervalLabel;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariateLabeled
- * </p>
- * 
- * <p>
- * Description: wraps a multivariate time series with labeling support.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2017
- * </p>
- * 
+ * wraps a multivariate time series with labeling support.
+ *
  * @author Juergen Bernard
- * @deprecated labeling behavior too complex. needs refinement.
  * @version 1.03
+ * @since 2016
+ * @deprecated labeling behavior too complex. needs refinement.
  */
 public class TimeSeriesMultivariateLabeledWithEventsIntervalsAndDurations extends TimeSeriesMultivariate implements ITemporalLabeling<String> {
 

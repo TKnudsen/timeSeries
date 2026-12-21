@@ -8,20 +8,11 @@ import com.github.TKnudsen.ComplexDataObject.data.interfaces.IDObject;
 import com.github.TKnudsen.ComplexDataObject.data.interfaces.ISelfDescription;
 
 /**
- * <p>
- * Title: TimeSeries
- * </p>
- * 
- * <p>
- * Description: TimeSeries interface
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2024
- * </p>
- * 
+ * TimeSeries interface
+ *
  * @author Juergen Bernard
  * @version 1.05
+ * @since 2017
  */
 public interface ITimeSeries<T> extends IDObject, ISelfDescription, Iterable<Entry<Long, T>> {
 

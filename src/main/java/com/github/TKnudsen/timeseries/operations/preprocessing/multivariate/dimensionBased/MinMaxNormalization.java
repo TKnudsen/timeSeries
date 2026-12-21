@@ -7,20 +7,9 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.IDataProcessor;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: MinMaxNormalization
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2017
  */
 public class MinMaxNormalization extends DimensionBasedTimeSeriesMultivariateProcessor {
 

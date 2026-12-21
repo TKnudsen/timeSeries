@@ -12,21 +12,11 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: MovingAverage
- * </p>
- * 
- * <p>
- * Description: Moving average preprocessing routine. A kernel function handles
- * the range parameter.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
+ * Moving average preprocessing routine. A kernel function handles the range parameter.
+ *
  * @author Juergen Bernard
  * @version 1.05
+ * @since 2016
  */
 public class MovingAverage extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

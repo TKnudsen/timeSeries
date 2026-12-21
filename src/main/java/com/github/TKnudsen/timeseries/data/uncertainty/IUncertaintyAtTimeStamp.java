@@ -3,20 +3,11 @@ package com.github.TKnudsen.timeseries.data.uncertainty;
 import com.github.TKnudsen.ComplexDataObject.data.uncertainty.IUncertainty;
 
 /**
- * <p>
- * Title: IUncertaintyAtTimeStamp
- * </p>
- * 
- * <p>
- * Description: interface for temporal uncertainty.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * interface for temporal uncertainty.
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2017
  */
 public interface IUncertaintyAtTimeStamp<U extends IUncertainty<?>> {
 

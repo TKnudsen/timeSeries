@@ -11,19 +11,16 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.uncertaintyMeasur
  * <p>
  * timeSeries
  * </p>
- * 
+ *
  * <p>
  * Basic class for calculations of value uncertainty information for univariate
  * time series. The measure can be attached to a process that produces
  * uncertainties using the listener concept.
  * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2017
  */
 public abstract class TimeSeriesMultivariateUncertaintyMeasure
 		extends TimeSeriesUncertaintyMeasure<ITimeSeriesMultivariate, IValueUncertainty, List<IValueUncertainty>> {

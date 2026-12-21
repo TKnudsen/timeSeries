@@ -7,20 +7,11 @@ import com.github.TKnudsen.timeseries.data.ITimeSeriesListener;
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: TimeSeriesMultivariateTimeSeriesProcessor
- * </p>
- * 
- * <p>
- * Description: Basic class for all MultivariateTimeSeries Processors.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2018
- * </p>
- * 
+ * Basic class for all MultivariateTimeSeries Processors.
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2018
  */
 public abstract class TimeSeriesMultivariateTimeSeriesProcessor extends TimeSeriesProcessor<ITimeSeriesMultivariate> {
 

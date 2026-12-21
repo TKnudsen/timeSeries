@@ -8,21 +8,11 @@ import de.javagl.nd.distance.tuples.d.DoubleTupleDistanceFunctions;
 import de.javagl.nd.tuples.d.DoubleTuple;
 
 /**
- * <p>
- * Title: DynamicTimeWarping
- * </p>
- * 
- * <p>
- * Description: provides the dynamic time warping (DTW) distance measure. Builds
- * up on the javagl DTW implementation.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * provides the dynamic time warping (DTW) distance measure. Builds up on the javagl DTW implementation.
+ *
  * @author Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class DynamicTimeWarping implements IDistanceMeasure<NumericalFeatureVector> {
 

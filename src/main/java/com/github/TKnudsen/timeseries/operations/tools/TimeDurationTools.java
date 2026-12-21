@@ -8,25 +8,14 @@ import com.github.TKnudsen.ComplexDataObject.data.time.TimeQuantization;
 import com.github.TKnudsen.timeseries.data.ITimeSeries;
 
 /**
- * <p>
- * Title: TimeDurationTools.
- * </p>
- * 
- * <p>
- * Description: provides little helpers whenever a TimeDuration is to be
- * interpreted or to be calculated. Remember: a TimeDuration is a tuple
- * consisting of a long and a duration (such as minute, second, hour, etc.).
- * 
- * Please do not mix TimeDurations with TimeIntervals (which would be something
- * with a concrete start and a concrete end time).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2010-2016
- * </p>
- * 
+ * provides little helpers whenever a TimeDuration is to be interpreted or to be calculated. Remember: a
+ * TimeDuration is a tuple consisting of a long and a duration (such as minute, second, hour, etc.). Please do
+ * not mix TimeDurations with TimeIntervals (which would be something with a concrete start and a concrete end
+ * time).
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2010
  */
 
 public class TimeDurationTools {

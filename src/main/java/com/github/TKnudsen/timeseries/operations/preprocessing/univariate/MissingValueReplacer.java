@@ -11,12 +11,10 @@ import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcess
 
 /**
  * Replaces a specific (missing) value with a pre-determined default value
- * <p>
- * Copyright: Copyright (c) 2015-2020
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.01
+ * @since 2015
  */
 public class MissingValueReplacer extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

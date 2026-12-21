@@ -28,13 +28,9 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesLabelingTools;
  * {@link List} before calling.
  * </p>
  *
- * <p>
- * Copyright: (c) 2016-2026 Juergen Bernard,
- * https://github.com/TKnudsen/timeSeries
- * </p>
- *
  * @author Juergen Bernard, David Sessler
  * @version 2.0 revised February 2026
+ * @since 2016
  */
 public final class TimeSeriesUnivariateFactory {
 

@@ -12,20 +12,9 @@ import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 import com.github.TKnudsen.timeseries.data.multivariate.TimeSeriesMultivariateLabeled;
 
 /**
- * <p>
- * Title: DefaultTimeSeriesMultivariateDescriptor
- * </p>
- * 
- * <p>
- * Description:
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2017
  */
 public class DefaultTimeSeriesMultivariateDescriptor
 		implements INumericFeatureVectorDescriptor<ITimeSeriesMultivariate> {

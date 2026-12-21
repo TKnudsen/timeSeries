@@ -10,21 +10,12 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTo
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * <p>
- * Title: SamplingTimeDurationBased
- * </p>
- * 
- * <p>
- * Description: applies sampling based on a given time duration. all time-value
- * pairs within an interval less than the duration are removed successively.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * applies sampling based on a given time duration. all time-value pairs within an interval less than the
+ * duration are removed successively.
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2017
  */
 public class SamplingTimeDurationBased extends
 		com.github.TKnudsen.timeseries.operations.preprocessing.SamplingTimeDurationBased<ITimeSeriesUnivariate> {

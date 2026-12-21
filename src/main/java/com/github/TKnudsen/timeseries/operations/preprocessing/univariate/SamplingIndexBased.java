@@ -10,21 +10,12 @@ import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 import com.github.TKnudsen.timeseries.operations.preprocessing.TimeSeriesProcessor;
 
 /**
- * <p>
- * Title: SamplingIndexBased
- * </p>
- * 
- * <p>
- * Description: applies sampling based on a given number of indices. Thus, if
- * the time series is non-equidistant the durations to be removed may differ.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2011-2018
- * </p>
- * 
+ * applies sampling based on a given number of indices. Thus, if the time series is non-equidistant the durations
+ * to be removed may differ.
+ *
  * @author Juergen Bernard
  * @version 1.04
+ * @since 2011
  */
 public class SamplingIndexBased extends TimeSeriesProcessor<ITimeSeriesUnivariate> {
 

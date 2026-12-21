@@ -3,24 +3,12 @@ package com.github.TKnudsen.timeseries.data.univariate;
 import com.github.TKnudsen.timeseries.data.primitives.AbstractTimeValuePair;
 
 /**
- * <p>
- * Title: TimeValuePairUnivariate
- * </p>
- * 
- * <p>
- * Description: a tuple consisting of temporal information as key and a number
- * as value. can represent one 'chain' in a time series.
- * 
- * However, our default storage concept for time series consists of two lists of
- * time stamps and values.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2015-2017
- * </p>
- * 
+ * a tuple consisting of temporal information as key and a number as value. can represent one 'chain' in a time
+ * series. However, our default storage concept for time series consists of two lists of time stamps and values.
+ *
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2015
  */
 public class TimeValuePairUnivariate extends AbstractTimeValuePair<Double> {
 

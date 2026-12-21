@@ -18,24 +18,14 @@ import com.github.TKnudsen.timeseries.operations.tools.TimeSeriesTools;
 import com.github.TKnudsen.timeseries.operations.transformations.descriptors.ITimeSeriesDescriptorInverseFunction;
 
 /**
- * <p>
- * Title: PerceptuallyImporantPointsDescriptor
- * </p>
- * 
- * <p>
- * Description: The perceptually important points algorithm approximates a time
- * series with respect to it's local extreme values (perceptually important
- * points). The algorithm can be seen as a data reduction algorithm reducing
- * less perceptually less important points until the target time series is
- * shrinked to a pre-given number of points (pipCount).
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2016-2018
- * </p>
- * 
+ * The perceptually important points algorithm approximates a time series with respect to it's local extreme
+ * values (perceptually important points). The algorithm can be seen as a data reduction algorithm reducing less
+ * perceptually less important points until the target time series is shrinked to a pre-given number of points
+ * (pipCount).
+ *
  * @author Juergen Bernard
  * @version 1.06
+ * @since 2016
  */
 public class PerceptuallyImporantPointsDescriptor
 		implements INumericFeatureVectorDescriptor<ITimeSeriesUnivariate>, ITimeSeriesDescriptorInverseFunction {

@@ -6,17 +6,11 @@ import com.github.TKnudsen.timeseries.data.ITimeSeries;
 import com.github.TKnudsen.timeseries.data.univariate.ITimeSeriesUnivariate;
 
 /**
- * 
- * TimeSeries
- *
- * Copyright: (c) 2016-2018 Juergen Bernard,
- * https://github.com/TKnudsen/TimeSeries<br>
- * 
  * TimeSeriesMultivariate interface
  *
- * 
  * @author Juergen Bernard
  * @version 1.02
+ * @since 2016
  */
 public interface ITimeSeriesMultivariate extends ITimeSeries<List<Double>> {
 

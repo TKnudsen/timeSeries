@@ -23,21 +23,11 @@ import com.github.TKnudsen.timeseries.operations.transformations.featureExtracti
 import com.github.TKnudsen.timeseries.operations.transformations.featureExtraction.ValueVarianceFeatureExtractor;
 
 /**
- * <p>
- * Title: ITimeSeriesDescriptor
- * </p>
- * 
- * <p>
- * Description: Creates a Feature Vector from a given ITimeSeriesUnivariate
- * using a set of IFeatureExtractors
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * Creates a Feature Vector from a given ITimeSeriesUnivariate using a set of IFeatureExtractors
+ *
  * @author Christian Ritter, Juergen Bernard
  * @version 1.03
+ * @since 2017
  */
 public class StatisticalTimeSeriesDescriptor implements INumericFeatureVectorDescriptor<ITimeSeriesUnivariate> {
 

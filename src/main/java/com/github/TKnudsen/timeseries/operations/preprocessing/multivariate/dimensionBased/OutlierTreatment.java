@@ -8,25 +8,13 @@ import com.github.TKnudsen.ComplexDataObject.model.processors.ParameterSupportTo
 import com.github.TKnudsen.timeseries.data.multivariate.ITimeSeriesMultivariate;
 
 /**
- * <p>
- * Title: OutlierTreatment
- * </p>
- * 
- * <p>
- * Description: Replaces the value domain for values higher/lower than a given
- * multiple of the standard deviation. Replaces with the minimum maximum value
- * that is still allowed. The temporal domain is untouched.
- * 
- * Disclaimer: uses a global std and not local. Implementation is not really
- * sophisticated.
- * </p>
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ * Replaces the value domain for values higher/lower than a given multiple of the standard deviation. Replaces
+ * with the minimum maximum value that is still allowed. The temporal domain is untouched. Disclaimer: uses a
+ * global std and not local. Implementation is not really sophisticated.
+ *
  * @author Juergen Bernard
  * @version 1.06
+ * @since 2017
  */
 public class OutlierTreatment extends DimensionBasedTimeSeriesMultivariateProcessor {
 

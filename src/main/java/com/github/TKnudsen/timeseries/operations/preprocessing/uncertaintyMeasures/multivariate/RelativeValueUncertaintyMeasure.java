@@ -17,15 +17,12 @@ import com.github.TKnudsen.timeseries.data.uncertainty.multivariate.UncertaintyM
  * change is assessed by the bounds of the value domains of the individual
  * (original) time series. For every timeStamp the relative changes in every
  * dimension are collected and represented as a NumericalDistributionUncertainty.
- * 
+ *
  * Can handle time stamps that are removed.
- * 
- * <p>
- * Copyright: Copyright (c) 2017-2018
- * </p>
- * 
+ *
  * @author Juergen Bernard
  * @version 1.08
+ * @since 2017
  */
 public class RelativeValueUncertaintyMeasure extends TimeSeriesMultivariateUncertaintyMeasure {
 
