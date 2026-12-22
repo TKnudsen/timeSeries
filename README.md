@@ -7,6 +7,23 @@ It provides univariate and multivariate time series types and a broad set of
 operations: preprocessing, transformations and descriptors, distance measures,
 segmentation, prediction, degree-of-interest scoring, and JSON/WEKA I/O.
 
+## Installation
+
+Requires Java 21 or newer. Add the following dependency to your Maven project's
+`pom.xml`:
+
+```xml
+<dependency>
+    <groupId>com.github.tknudsen</groupId>
+    <artifactId>time-series</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Maven resolves transitive dependencies automatically. To use a checkout before
+its version is published to Maven Central, install it into your local Maven
+repository using the build instructions below.
+
 ## Data model
 
 ```text
@@ -62,12 +79,30 @@ ITimeSeriesUnivariate loaded = JSONTimeSeriesLoader.loadFromFile("series.json");
 
 ## Build
 
+Clone and install the library into your local Maven repository:
+
 ```bash
+git clone https://github.com/TKnudsen/timeSeries.git
+cd timeSeries
 mvn clean install
 ```
 
+If you already have a checkout, run `mvn clean install` from its root directory.
+
 Requires Java 21. Depends on ComplexDataObject and DMandML (both on Maven
 Central), Jackson, de.javagl nd-tuples / nd-distance, and Apache Commons.
+
+## Citation
+
+If you use timeSeries in research, please cite the software version you used.
+Machine-readable author and version metadata is maintained in
+[CITATION.cff](CITATION.cff).
+
+For version 0.1.0:
+
+> Juergen Bernard, Christian Ritter, Christian Bors, David Sessler, Heiko Reinemuth,
+> and Cristian Blaga. *timeSeries: A Java Library for Time Series Data and Processing*.
+> Version 0.1.0. [Source repository](https://github.com/TKnudsen/timeSeries).
 
 ## License
 
