@@ -144,20 +144,12 @@ public class TimeSeriesStatistics extends DescriptiveStatistics {
 	}
 
 	/**
-	 * Returns the linear trend (OLS slope) of this time series in value units per
-	 * millisecond. Delegates to
-	 * {@link TimeSeriesStatistics#getLinearTrend(List, List)}.
+	 * Linear trend is unavailable because this summary stores observations without timestamps.
+	 * Use {@link TimeSeriesTools#getLinearTrend(ITimeSeries)} with the original time series
+	 * to calculate the OLS slope in value units per millisecond.
 	 *
-	 * <p>
-	 * Requires that this instance was constructed from an
-	 * {@link ITimeSeriesUnivariate} - time stamps are not stored by
-	 * {@link DescriptiveStatistics}. Use
-	 * {@link TimeSeriesTools#getLinearTrend(ITimeSeries)} directly if you have the
-	 * time series available.
-	 * </p>
-	 *
-	 * @return NaN - linear trend requires time stamps; not computable from sample
-	 *         values alone. Use {@link TimeSeriesTools#getLinearTrend}
+	 * @return never returns normally
+	 * @throws UnsupportedOperationException always, because timestamp data is not retained
 	 */
 	public double getLinearTrend() {
 		throw new UnsupportedOperationException("getLinearTrend() requires timestamp data. "
